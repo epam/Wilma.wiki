@@ -1,8 +1,8 @@
-# Sequence handling
+## What does Sequence mean in Wilma?
 
-#### What does sequence mean in Wilma?
+Wilma offers to collect and group request-response pairs into Sequences. 
 
-Wilma offers to collect and group request-response pairs into sequences. _A sequence object is a set of Request-Response pairs._
+**_A Sequence object is a set of Request-Response pairs._**
 
 You can use this technique - among others - to save the history of communication and use this history when you create a stubbed response.
 
