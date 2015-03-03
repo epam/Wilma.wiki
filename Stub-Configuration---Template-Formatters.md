@@ -1,0 +1,109 @@
+## XSL based XML template formatter
+`XslBasedTemplateFormatter.class` creates an XML response based on an XSL file and template XML using the request body. The template XML file should be configured as a template and the XSL file as parameter of the template formatter element in the stub configuration.
+  **The XSL file name always has to be defined as a template formatter param in the stub configuration!**
+```
+<template-formatter class="XslBasedTemplateFormatter">
+	<param name="xslFile" value="Example_Response_Base.xsl" />
+</template-formatter>
+```
+The formatter dynamically sets the request body as a parameter into the XSL file (**with name** `"request"`
+  **)**, so every information can be selected from the request by an XPath expression. **The XSL must be stored in the 'templates' folder!**
+
+Example usage of the dynamically set request XML:
+```
+<?xml version="1.0"?>
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:fn="http://www.w3.org/2005/xpath-functions" 
+xmlns:xxx="urn:example:elements:v4" version="2.0">
+	<xsl:output method="xml" indent="yes" encoding="UTF-8"/>
+	<!-- define the parameter that is set dynamically by the XslBasedTemplateFormatter -->
+        <xsl:param name="request" />
+	<!-- sample select from the request with XPath -->
+	<xsl:param name="sampleID" select="$request//xxx:SampleID"/>
+```
+## String based template formatters
+#### StringReplaceTemplateFormatter
+`StringReplaceTemplateFormatter.class` replaces all occurences of a string in the response template with another string. Multiple parameters are allowed.
+```
+<template-formatter class="StringReplaceTemplateFormatter">       
+        <param name="a" value="ALMAFA"/>
+        <param name="this" value="HELLO"/>
+</template-formatter>
+```
+Using this template formatter, if the template is 'this is a template' text, after applying the formatter, the result will be: 'HELLO is ALMAFA templALMAFAte'.
+
+#### StringRegexpReplaceTemplateFormatter
+`StringRegexpReplaceTemplateFormatter.class` replaces all occurrences of a regular expression with another string. If the regular expression has an invalid syntax, the template formatter will throw an exception. Multiple parameters are allowed.
+```
+<template-formatter class="StringRegexpReplaceTemplateFormatter">
+        <param name="[0-2]+" value="HELLOBELLO"/>
+        <param name="a" value="ALMAFA"/>
+</template-formatter>
+```
+Using this template formatter, if the template is '123 this is a template 123' text, after applying the formatter, the result will be: 'HELLOBELLO3 this is ALMAFA templALMAFAte HELLOBELLO3'.
+
+## JSON based template formatters
+#### JsonTemplateFormatter
+`JsonTemplateFormatter.class` will read and parse the given template JSON file and generates a response using the JSON path expressions in the template.
+```
+<response-descriptor code="200" delay="0" mimetype="application/json" template="json_answer">
+    <template-formatter class="JsonTemplateFormatter" />
+</response-descriptor>
+```
+The template file must be given as a template in the _template-descriptor_ section.
+```
+<template-descriptor name="json-template-descriptor">
+    <template name="json_answer" resource="template.json" type="jsonfile"/>
+</template-descriptor>
+```
+Every JSON Path expression in the JSON tree will be evaluated and replaced with the result from the JSON request.
+
+Example for an incoming request:
+```
+{
+   "characters":[
+      {
+         "name":"Jaime Lannister",
+         "title":"The Kingslayer",
+         "location":"King's Landing"
+      },
+      {
+         "name":"Arya Stark",
+         "title":"Cat of the Canals",
+         "location":"Unknown"
+      }
+   ],
+   "story":"Song of Ice and Fire"
+}
+```
+Template json (this files should be uploaded to Wilma and initialized as a template): 
+```
+{
+   "yourFavorites":{
+      "theFavorite":"$.characters[0].name",
+      "secondFavorite":"$.characters[1].name"
+   }
+}
+```
+Generated response:
+```
+{
+   "yourFavorites":{
+      "theFavorite":"Jaime Lannister",
+      "secondFavorite":"Arya Stark"
+   }
+}
+```
+## Sequence based template formatters
+#### SequenceAwareXslBasedTemplateFormatter
+The first parameter has to be the XSL file the rest are optional parameters, provides the functionality of `XslBasedTemplateFormatter` for sequences.
+```
+<template-formatter class="SequenceAwareXslBasedTemplateFormatter">
+	<param name="xslFile" value="Example_Response_Base.xsl" />
+	<param name="type:Google" value="url:www.google.com"/>
+</template-formatter>
+```
+#### SequenceAwareJsonTemplateFormatter
+Provides the functionality of JsonTemplateFormatter for sequences.
+For further information about their use check [Sequence Handling].
+
+ 
