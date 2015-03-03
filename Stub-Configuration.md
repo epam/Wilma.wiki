@@ -185,25 +185,4 @@ This element contains reusable condition sets those can be called in the conditi
 </condition-set>
 ```
 Note: The ONLY diff between condition-descriptor and condition-set is that condition-set has a unique name.
- 
-***
-Element: **interceptors**
-This element is optional in the configuration 0..1. Under this the used can define and interceptor.
-```
-<interceptors>
-    1..N: | <interceptor... />
-</interceptors>
-```
 
-***
-Element: **interceptor**
-
-An interceptor element holds the definition of a custom interceptor with its own parameters.
-An interceptor class must implement `com.epam.wilma.domain.stubconfig.interceptor.RequestInterceptor`, `com.epam.wilma.domain.stubconfig.interceptor.ResponseInterceptor` or both.
-If the given class implements both interface then both the request and the response will be available in the interceptor class.
-```
-<interceptor name="CUSTOM_NAME" class="InterceptorClass">
-    <param .../>
-    <param .../>
-</interceptor>
-```
