@@ -6,7 +6,7 @@ The most important part of the Stub part is its configuration. When the approach
 
 **See [Example Stub configuration](https://github.com/epam/Wilma/wiki/Stub-Configuration---Examples) page to get some real world usage possibilities.**
 
-**See [Built-in condition checker classes] page to get further information about built-in condition checkers usage.**
+**See [Built-in condition checker classes](https://github.com/epam/Wilma/wiki/Stub-Configuration---Condition-Checkers) page to get further information about built-in condition checkers usage.**
 
 **See [Built-in template formatters] page to get further information about template formatters usage.**
 
