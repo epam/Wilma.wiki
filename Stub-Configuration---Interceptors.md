@@ -1,4 +1,4 @@
-** What are the interceptors?
+## What are the interceptors?
 Interceptors are classes those intercept either requests or responses (or both) and do whatever they would like to do with the intercepted messages. See how to use such interceptor classes in the stub configuration file below.
 
 ***
