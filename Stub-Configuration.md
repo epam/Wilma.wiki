@@ -10,7 +10,7 @@ The most important part of the Stub part is its configuration. When the approach
 
 **See [Built-in template formatters](https://github.com/epam/Wilma/wiki/Stub-Configuration---Template-Formatters) page to get further information about template formatters usage.**
 
-**See [Message Sequence Handling] page to get further information about built-in classes used for message sequence handling.**
+**See [Message Sequence Handling](https://github.com/epam/Wilma/wiki/Stub-Configuration---Message-Sequence-Hanlding) page to get further information about built-in classes used for message sequence handling.**
 
 ***
 Validation: the configuration xml should be validated, not just formally, but logically too (like if a dialog-descriptor refers to a template, then there should be a template descriptor for it)
