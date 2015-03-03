@@ -207,4 +207,3 @@ If the given class implements both interface then both the request and the respo
     <param .../>
 </interceptor>
 ```
-See more at Built-in interceptors page.
