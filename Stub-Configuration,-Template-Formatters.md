@@ -104,6 +104,6 @@ The first parameter has to be the XSL file the rest are optional parameters, pr
 ```
 #### SequenceAwareJsonTemplateFormatter
 Provides the functionality of JsonTemplateFormatter for sequences.
-For further information about their use check [Sequence Handling].
+For further information about their use check [Sequence Handling](https://github.com/epam/Wilma/wiki/Sequence-Handling).
 
  
