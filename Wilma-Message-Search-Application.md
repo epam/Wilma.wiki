@@ -39,7 +39,7 @@ After opening the application home page you can simply search for textual conten
 
 The following picture represents an example search:
 
-**TODO** MessageSearchUsage.JPG
+![example search](http://epam.github.io/Wilma/wikiimages/message_search_usage.png)
 
  As you can see in the picture one row contains a result and the result's appropriate request or response pair. Every result file can be downloaded clicking on the link (which is some kind of path) and opened in a new browser tab clicking on the "[Source]" link. With the "Download All" button all of the results can be downloaded in a single zip file.
 
