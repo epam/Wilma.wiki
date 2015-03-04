@@ -2,7 +2,7 @@
 When Wilma logs a lot of messages, it is hard to search for a specific message or messages those contain a certain text. To help this, **Wilma Message Search Application** was created, that is a Lucene index based search tool for the messages logged by Wilma instance(s).
  
 ## Requirements
-Java Runtime Environment 7 is required for running Wilma Message Search Application. ([http://www.oracle.com/technetwork/java/javase/downloads/jre7-downloads-1880261.html](http://www.oracle.com/technetwork/java/javase/downloads/jre7-downloads-1880261.html))
+Java Development Kit 7 is required for running Wilma Message Search Application. ([http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html](http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html))
 
 ## Getting the latest release
 You may get the latest Wilma Message Search Application from the Release page:
