@@ -25,6 +25,9 @@ lucene.index.folder=d:/lucene-test/index
 
 # the comma separated list of directories that will be indexed by the application
 message.folders=d:/lucene-test/files_temp,D:/git/wilma/wilma/modules/wilma-engine/messages
+
+#the cron expression which defines when the reindexing is run
+lucene.reindex.cron=0 0 4 * * ?
 ```
 #### Running the tool
 After the configuration is done, you can run Wilma Message Search application by entering the following command:
