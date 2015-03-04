@@ -10,7 +10,7 @@ Search for `wilma-message-search-<version>.zip` file, that contains everything t
 
 #### Configuring the tool
 After downloading the zip file, unpack its contents to a selected folder.
-To run Wilma it should be configured first in `message.search.conf.properties.`
+To run Wilma Message Search Application, it should be configured first in `message.search.conf.properties`.
 
 This configuration file must contain the following property entries (the values here are the default ones):
 ```
