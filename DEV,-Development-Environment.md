@@ -28,7 +28,7 @@ To run **Wilma**, execute the following command:                `./gradlew -q :w
 
 This will use the default property file. If you want to use a property file other than the default you can do so by running the command: `./gradlew -q :wilma-application:wilma-engine:run -PconfigFilePath=pathtomypropertyfile`
 
-To run **Wilma Message Search**, execute the following command: `./gradlew :wilma-message-search:run`
+To run **Wilma Message Search**, execute the following command: `./gradlew :wilma-message-search:wilma-message-search-engine:run -PconfigFilePath=pathtomywilmaserachpropertyfile`
 
 Applications can be started in command line too, of course.
 
