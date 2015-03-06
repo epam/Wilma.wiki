@@ -1,5 +1,5 @@
 ## What Localhost Blocking does?
-In certain cases, when a remotely deployed Wilma application is in use, and the request original target is localhost - as Wilma hosted on another machine from where the request is coming - Wilma is unable to determine the real target host. In this case forwarding to _localhost_ would not have meaning, and it is unknown exactly where the request would be forwarded. To avoid such bad environment setup, it is possible to ask Wilma not to handle requests coming from _localhost_.
+In certain cases, when a remotely deployed Wilma application is in use, and the original target of the request is _localhost_ - as Wilma hosted on another machine from where the request is coming - Wilma is unable to determine the real target host. In this case forwarding to _localhost_ would not have meaning, and it is unknown where the request should be forwarded exactly. To avoid such bad environment setup, it is possible to ask Wilma not to handle requests coming from _localhost_.
   
 In case the localhost blocking functionality is enabled, it stops proxied requests directed to _127.0.0.1_ or _localhost_. If it is disabled, no such restriction applied.
 
