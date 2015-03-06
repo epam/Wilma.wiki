@@ -4,13 +4,13 @@ The most important part of the Stub part is its configuration. When the approach
 - It must be easy to implement and use
 - It must be easy to change the configuration on the fly (during run-time), even for temporary configs.
 
-**See [Example Stub configuration](https://github.com/epam/Wilma/wiki/Stub-Configuration---Examples) page to get some real world usage possibilities.**
+**See [Example Stub configuration](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Examples) page to get some real world usage possibilities.**
 
-**See [Built-in condition checker classes](https://github.com/epam/Wilma/wiki/Stub-Configuration---Condition-Checkers) page to get further information about built-in condition checkers usage.**
+**See [Built-in condition checker classes](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Condition-Checkers) page to get further information about built-in condition checkers usage.**
 
-**See [Built-in template formatters](https://github.com/epam/Wilma/wiki/Stub-Configuration---Template-Formatters) page to get further information about template formatters usage.**
+**See [Built-in template formatters](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Template-Formatters) page to get further information about template formatters usage.**
 
-**See [Message Sequence Handling](https://github.com/epam/Wilma/wiki/Stub-Configuration---Message-Sequence-Hanlding) page to get further information about built-in classes used for message sequence handling.**
+**See [Message Sequence Handling](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Message-Sequence-Handling) page to get further information about built-in classes used for message sequence handling.**
 
 ***
 Validation: the configuration xml should be validated, not just formally, but logically too (like if a dialog-descriptor refers to a template, then there should be a template descriptor for it)
