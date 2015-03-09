@@ -31,3 +31,6 @@ mymachinename2
 **URL:**
 
 on this URL: `http://wilmahost:wilmaport/config/public/adminstatus`, you can check if your host has admin rights. A JSON answer will be given (for example if you don't have admin rights then: {"adminStatus": false} ).
+
+## Protecting Stub Access 
+The /stub page that is the internal webapp page used to receive stub requests accepts requests from Wilma itself only (only internal requests are allowed), otherwise sends back "Wilma has declined this request." message with an E503 error code.
