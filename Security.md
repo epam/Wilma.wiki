@@ -34,3 +34,6 @@ on this URL: `http://wilmahost:wilmaport/config/public/adminstatus`, you can che
 
 ## Protecting Stub Access 
 The /stub page that is the internal webapp page used to receive stub requests accepts requests from Wilma itself only (only internal requests are allowed), otherwise sends back "Wilma has declined this request." message with an E503 error code.
+
+## Logging Configuration Changes
+All config changes (regardless that made via UI or via service) are logged in app log, together with the requestor's IP (or rather host name).
