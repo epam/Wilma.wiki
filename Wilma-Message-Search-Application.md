@@ -51,6 +51,7 @@ To search and download the search results in one step you can use a simple HTTP 
 
 #### Important notes
 - **Index can be corrupted** when indexed files are not deleted by Wilma. In this case the index will contain the "manually" deleted files and the searches will return with corrupt result. The simplest way to solve this problem is shutting down the Wilma Message Search Application and deleting the corrupted indexes or simply restarting the application and let the indexing mechanism to repair the corrupted index. 
+- There is a cron expression in the config file. Based on that, the application runs a full-re-index cycle regularly.
 - It is also possible to **initiate a message re-indexing manually** by sending a HTTP Get targeting the _"/reindex"_ path of the application.
 - It may happen that Wilma Message Search **cannot start properly** if Wilma application is running. In such case ensure that when Wilma Message Search application is started (or restarted), the Wilma Application is not running. 
 - Meanwhile reindexing is running, the Message Search function may be delayed till the end of the reindexing procedure.
