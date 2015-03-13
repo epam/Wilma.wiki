@@ -75,6 +75,14 @@ It means if the request belongs to a sequence, and a stub response is expected, 
 #### Expired sequences
 There is a property in **wilma.conf.properties** file: **sequence.cleanup.cron**. Wilma uses this cron expression to trigger the sequence cleaning task. This task goes through all sequence objects and checks their timeout values. If a sequence object is expired, this task will destroy it.
 
-It is possible to trigger the sequence cleaning task by manually. To do this you must send a request to `http://wilmadomain:wilmahost/admin/sequence/cleanup` servlet.
+It is possible to trigger the sequence cleaning task by manually. To do this you must send a request to `http://wilmadomain:wilmahost/config/admin/sequence/cleanup` servlet.
 
 In the case of any interaction with the sequence object, - like a new request or a response arrives and it belongs to a specific sequence object, - Wilma updates the timeout value of the sequence.
+
+***
+#### Information
+Wilma provides information about the live sequences.
+'http://wilmadomain:wilmahost/config/public/livesequences' servlet gives back a JSON containing the following imformations.
+
+{"groupedbydescriptors":{"Adescriptor":<countofAdescriptorssequences>, …},
+"countofsequences":<sumofallsequences>}
