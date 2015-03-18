@@ -6,10 +6,10 @@ The direct URL of this information is `http://wilmaurl:port/config/public/actua
 
 ```
 {
-   "deletedFilesCount":<numberofdeletedfilesduringthelastcleanupevent>,
-   "countOfMessages":<countofmessagesinmessagefolder>,
-   "responseQueueSize":<sizeofresponsequeue, 0 is the lowest>,
-   "loggerQueueSize":<sizeofloggerqueue, 0 is the lowest>
+   "deletedFilesCount":<number_of_deleted_files_during_the_last_cleanup_event>,
+   "countOfMessages":<count_of_messages_in_message_folder>,
+   "responseQueueSize":<size_of_response_queue, 0 is the lowest>,
+   "loggerQueueSize":<size_of_logger_queue, 0 is the lowest>
 }
 ```
 
@@ -25,7 +25,7 @@ Wilma Message Search provides the size information of communication queue.
 The direct URL of this information is `http://&lt;message-searchurl:port&gt;/loadinformation`, and the answer will be a JSON object.
 ```
 {
-   "loadInformation":<sizeofcommunicationqueue, 0 is the lowest>
+   "loadInformation":<size_of_communication_queue, 0 is the lowest>
 }
 ```
 This information is located on the Application Log page of Wilma Message Search application.
