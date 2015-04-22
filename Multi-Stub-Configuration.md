@@ -87,7 +87,10 @@ This is an example URL to drop the “UNIQUETeamId” stub configuration.
 
 ***
 
-## 4. Preserve (Save) the actual stub configuration (all groups)
+## 4. Get information about the actual stub configuration status
+The actual stub configuration is visible via Wilma GUI on page `http://wilmahost:wilmaport/stubconfig/`. For scripting purpose, you can get the actual stub configuration in JSON format sending request o the following URL: `http://wilmahost:wilmaport/config/public/stubdescriptor`
+
+## 5. Preserve (Save) the actual stub configuration (all groups)
 
   **There is a button under the tables of stub configurations on the Stub configuration tab of `http://wilmahost:wilmaport/stubconfig/`. **
 
