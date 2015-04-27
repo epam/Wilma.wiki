@@ -35,10 +35,12 @@ Execute the following command:
 ```
 gradlew clean :wilma-message-search:wilma-message-search-engine:build -PbuildNumber=local :wilma-message-search:release
 ```
-If everything goes well, you will find Wilma Message Search Application in folder `wilma-message-search/build/release`. You may copy the whole folder to somewhere, or start it as it is there, by executing the following command:
+If everything goes well, you will find Wilma Message Search Application zip in folder `wilma-message-search/build/distributions`. You can extract it to somewhere, and start it as it is extracted there, by executing the following command:
 ```
 (patch to java in JDK not in JRE!) java -jar wilma-message-search-1.1.local.jar message.search.conf.properties 
 ```
+Access to its UI: `http://localhost:9093/`
+
 ## Build Wilma Application
 Execute the following command:
 ```
@@ -48,3 +50,4 @@ If everything goes well, you will find `wilma-application-1.1.local.zip` in fold
 ```
 java -jar wilma-1.1.local.jar wilma.conf.properties 
 ```
+Access to its UI: `http://localhost:1234/index/`
