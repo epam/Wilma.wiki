@@ -1,4 +1,4 @@
-# Building the project from Scratch
+# Building the project from scratch
 In case you have a brand new snapshot from the product, and you would like to recreate the product from scratch, the following steps should be done.
 
 **NOTE: THIS DESCRIPTION IS VALID FOR WILMA 1.1 only**
