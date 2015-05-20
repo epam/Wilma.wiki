@@ -63,6 +63,8 @@ But a request belongs to only one sequence object in the same _SequenceDescripto
 
 Sequence handling - if it is ON - works in all operation modes (STUB, WILMA and PROXY).
 
+**Sequence handling does not work, when Message Logging is turned off**. In this case the responses are not collected to the sequences, and stub response generation is not possible.  
+
 ***
 #### Using sequences
 You can refer a sequence descriptor in `<response-descriptor>`.
