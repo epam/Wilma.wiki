@@ -43,7 +43,7 @@ Wilma uses this servlet to set the Enabled/Disabled statement of any stub config
 
 This is an example URL to disable the “UNIQUETeamId” stub configuration.
 
-  `http://wilmahost:wilmaport/config/admin/stub/changestatus?nextstatus=false&amp;groupname=UNIQUETeamId`
+  `http://wilmahost:wilmaport/config/admin/stub/changestatus?nextstatus=false&groupname=UNIQUETeamId`
 
 ***
 
@@ -64,7 +64,7 @@ Wilma uses this servlet to change the order of stub configurations.
 
 This is an example URL to move down the “Default” stub configuration by one.
 
-  `http://wilmahost:wilmaport/config/admin/stub/changeorder?direction=-1&amp;groupname=Default`
+  `http://wilmahost:wilmaport/config/admin/stub/changeorder?direction=-1&groupname=Default`
 
 ***
 
