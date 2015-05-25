@@ -84,7 +84,9 @@ In the case of any interaction with the sequence object, - like a new request or
 ***
 #### Information
 Wilma provides information about the live sequences.
-`http://wilmadomain:wilmahost/config/public/livesequences` servlet gives back a JSON containing the following imformations.
+`http://wilmadomain:wilmahost/config/public/livesequences` servlet gives back a JSON containing the following imformation.
 
 {"groupedbydescriptors":{"Adescriptor":< countofAdescriptorssequences >, …},
 "countofsequences":< sumofallsequences >}
+
+#### Built-in Sequence Handlers
