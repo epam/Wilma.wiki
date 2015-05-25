@@ -1,3 +1,6 @@
+## Template Formatters
+Wilma offers the possibilty of using both internal and external template formatters. In following sections, the built-in formatter classes are explained.
+
 ## XSL based XML template formatter
 `XslBasedTemplateFormatter.class` creates an XML response based on an XSL file and template XML using the request body. The template XML file should be configured as a template and the XSL file as parameter of the template formatter element in the stub configuration.
   **The XSL file name always has to be defined as a template formatter param in the stub configuration!**
@@ -106,4 +109,44 @@ The first parameter has to be the XSL file the rest are optional parameters, pr
 Provides the functionality of JsonTemplateFormatter for sequences.
 For further information about their use check [Sequence Handling](https://github.com/epam/Wilma/wiki/Sequence-Handling).
 
- 
+#### SOAP messages
+HTTP messages which follow the rules of SOAP protocol need no configuration at all. Every SOAP request and response will be identified with the soap name of the message.
+#### REST messages
+HTTP messages uses RESTful services has no information inside them which makes possible to determine the name of the message.
+To solve this problem we can pass rules as parameters to the template formatter. (Example in **Response generation** section: `<param name="type:Important" value="url:.*/PancakeLand" />`
+
+  **Concrete name and url:** This example shows us how to add a name url pair for a RESTful service. With this config all request-response which is XML or JSON will be identified in the current sequence with name _GoogleRequest_ and _GoogleResponse_ if the request was posted to [www.google.com](http://www.google.com).
+```
+<param name="type:Google" value="url:www.google.com"/>
+```
+  **Url expresson:** This example shows how to add a name url pair for a RESTful service which can have multiple endpoint. With this config all request-response which is XML or JSON will be identified in the current sequence with name _MultiEndPointRequest_ and _MultiEndpointResponse_ if the request was posted to a URL which matches to the java regular expression (_*.com:1234/endpoint_service_).
+```
+<param name="type:MultiEndPoint" value="url:.*.com:1234/endpoint_service"/>
+```
+  **Type query:** Sometimes the same URL can handle multiple XML message type, in this case we can have multiple message sent to the same URL. To separate the different kind of messages we can define a type query associated with the URL. It means that when a request goes to the target URL the actual request name will be the result of the XPATH expression passed after typequery: key word.
+```
+<param name="typequery:local-name(/*)" value="url:company.com/xml_service"/>
+```
+**WARNING:** the value after url key word must be a valid java regular expression. If you want to use regexp characters in the actual value you have to escape it.
+
+NOTE: when multiple messages have the same identifier only the latest version of the message can be identified in the sequence. So having two SampleRequest only the second one will be available.
+
+#### XSL transformation
+`SequenceAwareXslBasedTemplateFormatter`: All message in the sequence can be accessed from the XSL file which performs the transformation like this:
+```
+<xsl:param name="request" />
+<xsl:param name="AuthenticationRequest" />
+<xsl:param name="currency" select="$AuthenticationRequest//ns5:UserToken" /> 
+<xsl:param name="UserName" select="$request//ns5:UserName" />
+```
+#### JSON PATH transformation
+`SequenceAwareJsonTemplateFormatter`: Unlike XSL transformation JSON used the template itself to define the transformation rules, that's the same as the non-sequence-aware JSON formatter. However in the template we can refer the previous messages with their name by putting it after the $ mark.
+```
+{
+   "id" : "$.user_data.id",
+   "same_id_but_different_reference" : "$request.user_data.id",
+   "previous_data" : "$PreviouseRequest.content.user.previous_data"
+}
+
+
+
