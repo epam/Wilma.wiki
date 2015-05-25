@@ -112,7 +112,7 @@ This element describes what answer should be sent back, and in case a template i
 
 template-formatters and template-formatter-set-invokers can be mixed, as necessary
 
-**See [Built-in template formatters](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Template-Formatters) page to get further information about template formatters usage.**
+**See [Template Formatters](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Template-Formatters) page to get further information about template formatters usage.**
  
 **param** is as many as necessary for the class to work on resource. The value of "Name" and "Value" attributes should be Strings, no further restriction is allowed. 
 
