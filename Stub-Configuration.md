@@ -185,5 +185,4 @@ In case of validation error:
 ***
 Among the main elements of configuration xml described here, further elements may exist in the xml file, like
 - Interceptors
-- Sequence Descriptors 
-**See [Message Sequence Handling](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Message-Sequence-Handling) page to get further information about built-in classes used for message sequence handling.**
+- [Sequences](https://github.com/epam/Wilma/wiki/Sequence-Handling) 
