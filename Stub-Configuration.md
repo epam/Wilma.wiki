@@ -184,5 +184,5 @@ In case of validation error:
 **See [Example Stub configuration](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Examples) page to get some real world usage possibilities.**
 ***
 Among the main elements of configuration xml described here, further elements may exist in the xml file, like
-- Interceptors
+- [Interceptors](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Interceptors)
 - [Sequences](https://github.com/epam/Wilma/wiki/Sequence-Handling) 
