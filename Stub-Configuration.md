@@ -4,20 +4,8 @@ The most important part of the Stub part is its configuration. When the approach
 - It must be easy to implement and use
 - It must be easy to change the configuration on the fly (during run-time), even for temporary configs.
 
-**See [Example Stub configuration](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Examples) page to get some real world usage possibilities.**
-
-**See [Built-in condition checker classes](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Condition-Checkers) page to get further information about built-in condition checkers usage.**
-
-**See [Built-in template formatters](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Template-Formatters) page to get further information about template formatters usage.**
-
 **See [Message Sequence Handling](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Message-Sequence-Handling) page to get further information about built-in classes used for message sequence handling.**
 
-***
-Validation: the configuration xml should be validated, not just formally, but logically too (like if a dialog-descriptor refers to a template, then there should be a template descriptor for it)
-
-In case of validation error:
-- at Wilma startup check: Wilma writes meaningful error message to console and exit
-- at run-time: change requests are refused (with meaningful error message), and the original - validated - configuration remains in use 
 
 ***
 Main elements: **wilma-stub, dialog-descriptor and template-descriptor**
@@ -95,7 +83,9 @@ class is the type of the check. See details at Built-in condition checker classe
 
 If the class is not a built-in one, then the class should be loaded dynamically and its checker method should be called. 
 
-Used interface: `boolean conditionEvaluator(RequestMessage, negate, param[])`
+**Used interface**: `boolean conditionEvaluator(RequestMessage, negate, param[])`
+
+**See [Built-in condition checker classes](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Condition-Checkers) page to get further information about built-in condition checkers usage.**
 
 Note: used external classes are loaded at evaluation of the configuration, not later. 
 
@@ -125,7 +115,7 @@ This element describes what answer should be sent back, and in case a template i
 
 template-formatters and template-formatter-set-invokers can be mixed, as necessary
 
-See built-in template formatters at Built-in template formatters.
+**See [Built-in template formatters](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Template-Formatters) page to get further information about template formatters usage.**
  
 **param** is as many as necessary for the class to work on resource. The value of "Name" and "Value" attributes should be Strings, no further restriction is allowed. 
 
@@ -186,3 +176,16 @@ This element contains reusable condition sets those can be called in the conditi
 ```
 Note: The ONLY diff between condition-descriptor and condition-set is that condition-set has a unique name.
 
+***
+Validation: the configuration xml should be validated, not just formally, but logically too (like if a dialog-descriptor refers to a template, then there should be a template descriptor for it)
+
+In case of validation error:
+- at Wilma startup check: Wilma writes meaningful error message to console and exits
+- at run-time: change requests are refused (with meaningful error message), and the original - validated - configuration remains in use 
+
+***
+**See [Example Stub configuration](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Examples) page to get some real world usage possibilities.**
+***
+Among the main elements of configuration xml described here, further elements may exist in the xml file, like
+- Interceptors
+- Sequence Descriptors
