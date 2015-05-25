@@ -4,9 +4,6 @@ The most important part of the Stub part is its configuration. When the approach
 - It must be easy to implement and use
 - It must be easy to change the configuration on the fly (during run-time), even for temporary configs.
 
-**See [Message Sequence Handling](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Message-Sequence-Handling) page to get further information about built-in classes used for message sequence handling.**
-
-
 ***
 Main elements: **wilma-stub, dialog-descriptor and template-descriptor**
 ```
@@ -188,4 +185,5 @@ In case of validation error:
 ***
 Among the main elements of configuration xml described here, further elements may exist in the xml file, like
 - Interceptors
-- Sequence Descriptors
+- Sequence Descriptors 
+**See [Message Sequence Handling](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Message-Sequence-Handling) page to get further information about built-in classes used for message sequence handling.**
