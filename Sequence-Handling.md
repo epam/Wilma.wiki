@@ -38,7 +38,7 @@ Example sequence-descriptor element:
 
 #### SequenceHandler implementation
 
-Any class which implements `SequenceHandler` interface has to define two methods. The job of methods are in the JavaDoc of the interface. Using a single `SequenceHandler` class by more than one _SequenceDescriptor_ is possible.
+Any class which implements `SequenceHandler` interface has to define two methods. The job of methods are in the JavaDoc of the interface. Using a single `SequenceHandler` class by more than one _SequenceDescriptor_ is possible. There's a built-in class that implements the `SequenceHandler` interface, its name is `SessionIdBasedSequenceHandler`. Further custom implementation can be used too, by implementing the necessary interface.
 
 #### WilmaSequenceId
 Specification:  **WilmaSequenceId** = **SequenceDescriptorKey **+ “**|**” + **HandlerKey**
@@ -86,8 +86,62 @@ In the case of any interaction with the sequence object, - like a new request or
 Wilma provides information about the live sequences.
 `http://wilmadomain:wilmahost/config/public/livesequences` servlet gives back a JSON containing the following imformation.
 
+```
 {"groupedbydescriptors":{"Adescriptor":< countofAdescriptorssequences >, …},
 "countofsequences":< sumofallsequences >}
+```
+***
+#### Built-in Sequence Handlers and Sequence Related Condition Checkers
 
-#### Built-in Sequence Handlers
-**See [Message Sequence Handling](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Message-Sequence-Handling) page to get further information about built-in classes used for message sequence handling.**
+Built-in sequence handler and condition checker classes used for Sequence Handling:
+*   **SessionIdBasedSequenceHandler** - a class that implements `SequenceHandler` interface, to collect sessions with the help of the `SessionIdChecker` condition class.
+*   **SessionIdChecker** - a class that implements `ConditionEvaluator` interface. This condition becomes true if the name attribute of the first parameter of this condition can be found as name of a parameter in the header of the request.
+
+Example configuration:
+```
+<sequence-descriptor name="session-collector" class="SessionIdBasedSequenceHandler" >
+        <condition-descriptor>
+            <condition class="SessionIdChecker">
+                <param name="SESSION-ID" value="something_irrelevant"/>
+            </condition>
+        </condition-descriptor>
+        <sequence-class-parameters>
+            <param name="headerName" value="SESSION-ID"/>
+        </sequence-class-parameters>
+</sequence-descriptor>
+```
+In the above config, the `SessionIdChecker` serves to filter out request which don't have a HTTP header called "SESSION-ID". `SessionIdBasedSequenceHandler` will group requests into sequences based on the value of the "SESSION-ID" header.
+
+***
+#### Response generation in case of Sequences
+
+In order for the template formatter to receive the sequences that the stubbed request belongs to its response descriptor has to reference the name of the specific sequence descriptor. 
+
+Example:
+```
+<response-descriptor code="200" delay="0" mimename="text/plain" 
+              template="a_response_template"
+              sequenceDescriptorName="session-collector">
+     <template-formatter class=... />
+</response-descriptor>
+```
+In the example above, "session-collector" is the name of the sequence that will be passed to the template formatters to format the stub response.
+
+**Built-in Sequence handling related template formatters:**
+
+*   SequenceAwareXslBasedTemplateFormatter
+*   SequenceAwareJsonTemplateFormatter
+
+Example on using `SequenceAwareXslBasedTemplateFormatter` built-in sequence aware template formatter class:
+```
+<template-descriptor name="template-descriptor-MagicResponse">
+        <template name="template_MagicResponse" type="xmlfile" resource="MagicResponse.xml"/>
+        <template-formatter-set name="invoke_MagicResponse">
+            <template-formatter class="SequenceAwareXslBasedTemplateFormatter">             
+                <param name="xslFile" value="MagicResponse.xsl" />
+                <param name="type:Important" value="url:.*/PancakeLand" />
+            </template-formatter>
+        </template-formatter-set>
+</template-descriptor>
+```
+See further details at [Template Formatters](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Template-Formatters) page.
