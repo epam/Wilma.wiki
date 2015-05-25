@@ -90,3 +90,4 @@ Wilma provides information about the live sequences.
 "countofsequences":< sumofallsequences >}
 
 #### Built-in Sequence Handlers
+**See [Message Sequence Handling](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Message-Sequence-Handling) page to get further information about built-in classes used for message sequence handling.**
