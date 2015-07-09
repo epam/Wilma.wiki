@@ -47,3 +47,10 @@ If everything goes well, you will find `wilma-application-1.1.local.zip` in fold
 java -jar wilma-1.1.local.jar wilma.conf.properties 
 ```
 Access to its UI: `http://localhost:1234/index/`
+
+## Quick and dirty build all
+The fastest way of building all applications and modules is the following:
+```
+gradlew clean :wilma-mock:build :wilma-mock:createPom :wilma-mock:uploadArchives build
+```
+```
