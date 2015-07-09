@@ -21,8 +21,6 @@ dependencies {
 ```
 ####API calls within your apps
 ```
-    private WilmaMock wilmaMock;
-
     public void getWilmaVersionInformation() {
         //build connection to Wilma
         Properties props = new Properties();
