@@ -6,7 +6,7 @@ A new module is introduced recently in order to communicate with Wilma Applicati
 ```
 This will create and install wilma-mock-1.1.DEV.jar into your local repository. You may specify other local repo too. 
  
-##referring to the jar from your build.gradle
+####Referring to the jar from your build.gradle
 ```
 #note: myLocalRepository should be specified in gradlew command, 
 #      like: /gradlew -PmyLocalRepository=file:///opt/wilma/repo/
