@@ -8,7 +8,8 @@ This will create and install wilma-mock-1.1.DEV.jar into your local repository. 
  
 ##referring to the jar from your build.gradle
 ```
-#note: myLocalRepository should be specified in gradlew command, like: /gradlew -PmyLocalRepository=file:///opt/wilma/repo/
+#note: myLocalRepository should be specified in gradlew command, 
+#      like: /gradlew -PmyLocalRepository=file:///opt/wilma/repo/
 
 repositories {
     maven { url "${myLocalRepository}" }
