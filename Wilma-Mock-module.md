@@ -1,4 +1,4 @@
-A new module is introduced recently in order to communicate with Wilma Server by using a java library. Its name is *wilma-mock.jar* right now it is available from the source. till it is released officially via jcenter, you can you it in the way described below.
+A new module is introduced recently in order to communicate with Wilma Application by using a java library. Its name is *wilma-mock.jar* right now it is available from the source. till it is released officially via jcenter, you can you it in the way described below.
 
 ####Build wilma-mock from source
 ```
