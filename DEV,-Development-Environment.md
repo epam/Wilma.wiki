@@ -13,29 +13,17 @@ It is **recommended to use SSH** to connect to the remote repository, because i
 
 To setup SSH connection, you must generate a public and a private key and set these up properly. 
  
-## Configuring Project in Eclipse or in IntelliJ IDEA
-
-In case you have the Gradle plugin properly installed, just import the project by using Gradle.
-- `./gardlew cleanEclipse eclipse` can be used to generate the initial project setup for Eclipse.
-- `./gradlew cleanIdea idea` can be used to generate the initial project setup for IntelliJ IDEA. 
-
 ## Building the project with Gradle
-To build all, and run tests, simple run
-`./gradlew clean jar test`
+Please see [this Wiki page](https://github.com/epam/Wilma/wiki/DEV,-Build-from-Scratch) about how to build Wilma and additional components.
 
 ## Running the applications
 To run **Wilma**, execute the following command:                `./gradlew -q :wilma-application:wilma-engine:run`
 
 This will use the default property file. If you want to use a property file other than the default you can do so by running the command: `./gradlew -q :wilma-application:wilma-engine:run -PconfigFilePath=pathtomypropertyfile`
 
-To run **Wilma Message Search**, execute the following command: `./gradlew :wilma-message-search:wilma-message-search-engine:run -PconfigFilePath=pathtomywilmaserachpropertyfile`
+To run **Wilma Message Search**, execute the following command: `./gradlew :wilma-message-search:wilma-message-search-engine:run -PconfigFilePath=path_to_my_wilma_search_property_file`
 
 Applications can be started in command line too, of course.
-
-## Building BrowserMob Proxy for Wilma
-The source contains a subproject: browsermob-proxy, that is a fork from project [BrowserMob Proxy](https://github.com/lightbody/browsermob-proxy). It was extended with 2-way SSL support, with the capability of handling several content types, and enhanced with other little features. To build it, use the following command:
-`./gradlew :browsermob-proxy:clean :browsermob-proxy:jar -x :browsermob-proxy:test`
-In Wilma, a precompiled binary version is used that is coming from BinTray.    
 
 ## Running/debugging the project
 Use standard Gradle Run/Debug capabilities of your IDE.
@@ -51,21 +39,33 @@ FYI, if you need to establish 2-way SSL connection, Wilma itself must be started
 ## Notes on CI, and info on how official version is created
 We use Jenkins jobs to establish CI/CT/CD environments.
 - The following command is used to CI build of Wilma & Wilma message Search:
+```
+chmod 755 ./gradlew
 
-`./gradlew -Psonar_host_url=http://the_buildmachine:8082/sonar -Psonar_jdbc_username=the_username -Psonar_jdbc_password=the_password clean build -x :browsermob-proxy:build sonarRunner`
+#create "Wilma Stub Service and Proxy Application" and "Wilma Message Search Application"
+./gradlew -Psonar_host_url=http://localhost:9000 -Psonar_jdbc_url=jdbc_url -Psonar_jdbc_username=username -Psonar_jdbc_password=password -PlocalRepository=file:///opt/wilma/repo/ clean docs build jacocoReport sonarRunner release -PbuildNumber=$BUILD_NUMBER
 
-- The following command is used to create release build of Wilma:
+#create test client
+./gradlew -b wilma-test/wilma-test-client/build.gradle clean build -PbuildNumber=${BUILD_NUMBER} -x checkstyleMain -x checkstyleTest
 
-`./gradlew clean :wilma-application:wilma-engine:build :wilma-application:docs :wilma-application:jacocoReport :wilma-application:checkstyle -PbuildNumber=$BUILD_NUMBER :wilma-application:release`
+#create test server
+./gradlew -b wilma-test/wilma-test-server/build.gradle clean build -PbuildNumber=${BUILD_NUMBER} -x checkstyleMain -x checkstyleTest
+```
 
-- The following command is used to create release build of Wilma Message Search:
+- The following command is used to build Browsermob-proxy module for Wilma:
+```
+chmod 755 gradlew
+./gradlew -b browsermob-proxy/build.gradle clean build createPom uploadArchives -PlocalRepository=file:///opt/wilma/repo/ -PbuildNumber=${BUILD_NUMBER} -x checkstyleMain -x checkstyleTest
+```
 
-`./gradlew clean :wilma-message-search:wilma-message-search-engine:build -PbuildNumber=${BUILD_NUMBER} :wilma-message-search:docs :wilma-message-search:checkstyle :wilma-message-search:jacocoReport :wilma-message-search:release`
+- The following command is used to run functional tests for Wilma (please note, that before it, Wilma and Wilma Test Server is deployed and started on the test environment):
+```
+chmod 755 ./gradlew
 
-- The following command is used to CI build of Wilma version of BrowserMob Proxy: 
+#create a DEV version of the wilma-mock first
+./gradlew -b wilma-mock/build.gradle clean build createPom uploadArchives -PlocalRepository=file:///opt/wilma/repo/
 
-`./gradlew :browsermob-proxy:clean :browsermob-proxy:build`
+#run functional test
+./gradlew -b wilma-functionaltest/build.gradle clean run -PlocalRepository=file:///opt/wilma/repo/ -Pwilmahost=localhost -PbuildTag=$BUILD_NUMBER
+```
 
-- The following command is used to create release build of Wilma version of BrowserMob Proxy:
-
-`./gradlew :browsermob-proxy:clean :browsermob-proxy:jar :browsermob-proxy:artifactoryPublish -Pversion=2.0-beta-8-wilma-0.8.${BUILD_NUMBER} -x :browsermob-proxy:test`
