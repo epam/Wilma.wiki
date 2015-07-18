@@ -3,54 +3,91 @@ In case you have a brand new snapshot from the product, and you would like to re
 
 **NOTE: THIS DESCRIPTION IS VALID FOR WILMA 1.1 only**
 
-## Optional: prepare IDEs
+### Optional: prepare IDEs
 Execute `gradlew cleanIdea idea` or `gradlew cleanEclipse eclipse` targets to generate IDE (IntelliJ or Eclipse) specific files.
  
-## Build BrowserMob-Proxy for Wilma
-This module is separated within and from Wilma. Wilma use this module as an external module. Because of this, it requires access to a binary repository. Official Wilma use this module from **JCenter** repository. In case of local build, and when the `browsermob-proxy` folder content is not changed, you may skip this build step completely. 
-In case you insist on rebuilding Wilma, or something is changed within `browsermob-proxy` folder, you need to rebuild this module too, and use a personal Maven repository on your local machine. 
-Build scripts are prepared to use `C:/tmp/myRepo` folder and **Windows** machine. If work under linux, or would like to use another folder for local Maven repository, you need to modify 
+### Optional: Using Build Number
+By default all module will get build number = `DEV`, like `wilma-1.1.DEV.jar`. In case you would like to distinguish between your builds, just add `buildNumber` parameter to the build command. Example parameter usage for Jenkins jobs:
 ```
-ext.myLocalRepository='file://C:/tmp/myRepo/'
+-PbuildNumber=${BUILD_NUMBER}
+```
+
+### Using local repository
+Some of the modules (*browsermob-proxy*, *wilma-mock* and *wilma-autotest*) use local Maven repository to store the built module. By default the build scripts are prepared to use `C:/tmp/myRepo` folder and **Windows** machine.
+If you work under Linux, or would like to use another folder for the local Maven repository, 
+you need to add `localRepository` parameter to the build command. Example parameter usage on Linux, and use `/opt/wilma/repo` folder as your local Maven repository:
+```
+-PlocalRepository=file:///opt/wilma/repo/
 ``` 
-settings in main `build.gradle` file.
+### Optional: Building browsermob-proxy for Wilma
+This module is separated within and from Wilma. Wilma use this module as an external module, the official Wilma release use this module from **JCenter** repository. In case of local build, and when the `browsermob-proxy` folder content is not changed, you should skip this build step completely. The latest git version may not work as expected (as it is unstable), using the official version from JCenter (stable) is highly recommended.
+In case you insist on rebuilding Wilma fully, including this module, or something is changed within `browsermob-proxy` folder, you may rebuild the module with the following command:
+```
+./gradlew -b browsermob-proxy/build.gradle clean build createPom uploadArchives -x checkstyleMain -x checkstyleTest
+```
+If everything goes well, you should find the just compiled `browsermob-proxy` module installed in your local Maven repo at C:/tmp/myRepo folder (or in the local repository you specified with the -PlocalRepository parameter).
 
-#### Building `browsermob-proxy` on Windows machine, using `C:/tmp/myRepo` folder as local Maven repository  
+Before moving to the next step, you need to modify `wilma-application/modules/wilma-browsermob-integration/build.gradle` file, and use the same version you built instead of the official version (quote from that file). 
 ```
-gradlew clean :browsermob-proxy:build :browsermob-proxy:jar :browsermob-proxy:install -x :browsermob-proxy:test :browsermob-proxy:uploadArchives -Pversion=2.0-beta-8-wilma-local
-```
-If everything goes well, you should find the just compiled `browsermob-proxy` module installed in your local Maven repo at C:/tmp/myRepo folder (or in the local repo you specified.)
-
-Before moving to the next step, you need to modify `wilma-application/modules/wilma-browsermob-integration/build.gradle` file, and use the same version you built instead of the official version. 
-```
-  compile ('com.epam.wilma:browsermob-proxy:2.0-beta-8-wilma-local'){
+  compile ('com.epam.wilma:browsermob-proxy:2.0-beta-8-wilma-1.0.8'){
 ```
 
-## Build Wilma Message Search Application
+### Building Wilma
 Execute the following command:
 ```
-gradlew clean :wilma-message-search:wilma-message-search-engine:build -PbuildNumber=local :wilma-message-search:release
+./gradlew clean build release
 ```
-If everything goes well, you will find Wilma Message Search Application zip in folder `wilma-message-search/build/distributions`. You can extract it to somewhere, and start it as it is extracted there, by executing the following command:
+After a successful build, you will find 
+- Wilma Application zip in folder `wilma-application/build/distributions`, and
+- Wilma Message Search Application zip in folder `wilma-message-search/build/distributions`. 
+
+You may extract the zips to somewhere, and start it as it is extracted there, by executing the following command:
+
+**Wilma Message Search Application:**
 ```
-(patch to java in JDK not in JRE!) java -jar wilma-message-search-1.1.local.jar message.search.conf.properties 
+(patch to java in JDK not in JRE!) java -jar wilma-message-search-1.1.DEV.jar message.search.conf.properties 
 ```
 Access to its UI: `http://localhost:9093/`
 
-## Build Wilma Application
-Execute the following command:
+**Wilma Application:**
 ```
-gradlew clean :wilma-application:wilma-engine:build -PbuildNumber=local :wilma-application:release
-```
-If everything goes well, you will find `wilma-application-1.1.local.zip` in folder `wilma-application/build/distributions`. You should copy and extract the zip somewhere, and start it as it is, by executing the following command:
-```
-java -jar wilma-1.1.local.jar wilma.conf.properties 
+java -jar wilma-1.1.DEV.jar wilma.conf.properties 
 ```
 Access to its UI: `http://localhost:1234/index/`
 
-## Quick and dirty build all
-The fastest way of building all applications and modules is the following:
+NOTE: Wilma Message Search is a support tool of Wilma, it is not necessary to run, but if you would like to, please remember, that the Message Search Application must be started before Wilma.
+
+### Optional: Building Wilma-Mock for Wilma
+This module is separated from Wilma, and can be used in other components/applications those would like to communicate with Wilma effectively. (In the future it will be available in JCenter too.) 
+You may build the module with the following command:
 ```
-gradlew clean :wilma-mock:build :wilma-mock:createPom :wilma-mock:uploadArchives build
+./gradlew -b wilma-mock/build.gradle clean build createPom uploadArchives
 ```
+If everything goes well, you should find the just compiled `wilma-mock` module installed in your local Maven repository, ready to be used by other projects.
+
+### Optional: Building Wilma Test Client and Test Server for Wilma
+These modules are separated from Wilma. The Test Client and the Test Server together are used for performance tests, and in addition, the Test Server is used for functional tests (see next section).
+You may build these modules with the following command:
+```
+#create test client
+./gradlew -b wilma-test/wilma-test-client/build.gradle clean build -x checkstyleMain -x checkstyleTest
+
+#create test server
+./gradlew -b wilma-test/wilma-test-server/build.gradle clean build -x checkstyleMain -x checkstyleTest
+```
+After run, you should find the just compiled jars in `wilma-test/wilma-test-client/build/lib` and `wilma-test/wilma-test-server/build/lib` folders.
+
+### Optional: Building Functional Tests for Wilma
+To build Wilma functional tests properly, you need Wilma Application and Wilma Test Server running with their default settings on a single machine, and execute the following commands (note, that if you performed the optional wilma-mock build, you may skip the first command):
+```
+#create a version of the wilma-mock first
+./gradlew -b wilma-mock/build.gradle clean build createPom uploadArchives
+
+#build functional tests
+./gradlew -b wilma-functionaltest/build.gradle clean build
+
+```
+In case you would like to execute the functional tests, use this command:
+```
+./gradlew -b wilma-functionaltest/build.gradle clean run -Pwilmahost=hostname_where_wilma_is_running
 ```
