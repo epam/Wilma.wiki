@@ -1,10 +1,10 @@
-A new module is introduced recently in order to communicate with Wilma Application by using a java library. Its name is *wilma-mock.jar* right now it is available from the source. till it is released officially via jcenter, you can you it in the way described below.
+A new module is introduced recently in order to communicate with Wilma Application by using a java library. Its name is *wilma-mock.jar* right now it is available from the source only. Till it is released officially via JCenter, you can you it in the way described below.
 
 ####Build wilma-mock from source
 ```
-./gradlew :wilma-mock:build :wilma-mock:createPom :wilma-mock:uploadArchives -PmyLocalRepository=file:///opt/wilma/repo/
+./gradlew -b wilma-mock/build.gradle clean build createPom uploadArchives -PlocalRepository=file:///opt/wilma/repo/
 ```
-This will create and install wilma-mock-1.1.DEV.jar into your local repository. You may specify other local repo too. 
+This will create and install wilma-mock-1.1.DEV.jar into your local repository. You may specify other local repository path too. 
  
 ####Referring to the jar from your build.gradle
 ```
@@ -19,7 +19,7 @@ dependencies {
     compile "com.epam.wilma:wilma-mock:1.1.DEV"
 }
 ```
-####API calls within your apps
+#### API calls within your apps
 ```
     public void getWilmaVersionInformation() {
         //build connection to Wilma
