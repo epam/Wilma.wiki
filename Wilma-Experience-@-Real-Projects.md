@@ -1,5 +1,8 @@
 This page describes some special cases when using Wilma as a stub/proxy on different projects. (Reverse order of experience, newest things are on the top.)
 
+#### Sometimes we receive response, with response code -998. What does it mean?
+Wilma's proxy has a timeout value that is 60000 msec (= 1 minute). Timeout in Wilma (actually in its browsermob-proxy module) cause the situation when Wilma sends -998 status code back to the originator of the request.
+
 #### If we have many messages, how to detect which msg type caused majority of the requests?
 
 use this kind of bash command in  messages folder: 
