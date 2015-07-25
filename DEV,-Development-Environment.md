@@ -1,9 +1,9 @@
 ## Software Requirements
 
 * Java JDK 7 ([http://www.oracle.com/technetwork/java/javase/downloads/index.html](http://www.oracle.com/technetwork/java/javase/downloads/index.html))
-* Eclipse (Juno version), OR IntelliJ IDEA (which one is preferred)
-* Gradle Integration for Eclipse/IntelliJ
-* Checkstyle Eclipse/IntelliJ plugin
+* IntelliJ IDEA Community Edition or Eclipse (Juno version) (which one is preferred)
+* Gradle Integration for IntelliJ/Eclipse
+* Checkstyle IntelliJ/Eclipse plugin
 * Git
 
 ## Getting Source
@@ -17,13 +17,18 @@ To setup SSH connection, you must generate a public and a private key and set t
 Please see [this Wiki page](https://github.com/epam/Wilma/wiki/DEV,-Build-from-Scratch) about how to build Wilma and additional components.
 
 ## Running the applications
-To run **Wilma**, execute the following command:                `./gradlew -q :wilma-application:wilma-engine:run`
+To run **Wilma**, execute the following command:
+```
+java -jar wilma-1.1.x-jar wilma.conf.properties
+```
 
-This will use the default property file. If you want to use a property file other than the default you can do so by running the command: `./gradlew -q :wilma-application:wilma-engine:run -PconfigFilePath=pathtomypropertyfile`
+This will use the default property file. 
 
-To run **Wilma Message Search**, execute the following command: `./gradlew :wilma-message-search:wilma-message-search-engine:run -PconfigFilePath=path_to_my_wilma_search_property_file`
-
-Applications can be started in command line too, of course.
+Optional: To run **Wilma Message Search**, execute the following command: 
+```
+java -jar wilma-message-search-1.1.x.jar message.search.conf.properties
+```
+Note: Use java JDK (with JRE it won't work).
 
 ## Running/debugging the project
 Use standard Gradle Run/Debug capabilities of your IDE.
@@ -62,10 +67,9 @@ chmod 755 gradlew
 ```
 chmod 755 ./gradlew
 
-#create a DEV version of the wilma-mock first
-./gradlew -b wilma-mock/build.gradle clean build createPom uploadArchives -PlocalRepository=file:///opt/wilma/repo/
+#create a DEV version of the wilma-service-api first
+./gradlew -b wilma-service-api/build.gradle clean build createPom uploadArchives -PlocalRepository=file:///opt/wilma/repo/
 
 #run functional test
 ./gradlew -b wilma-functionaltest/build.gradle clean run -PlocalRepository=file:///opt/wilma/repo/ -Pwilmahost=localhost -PbuildTag=$BUILD_NUMBER
 ```
-
