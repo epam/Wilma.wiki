@@ -44,7 +44,7 @@ FYI, if you need to establish 2-way SSL connection, Wilma itself must be started
 
 ## Notes on CI, and info on how official version is created
 We use Jenkins jobs to establish CI/CT/CD environments.
-- The following command is used to CI build of Wilma & Wilma message Search:
+- The following command is used to CI build of Wilma & Wilma Message Search:
 ```
 chmod 755 ./gradlew
 
