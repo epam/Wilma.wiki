@@ -29,6 +29,7 @@ Optional: To run **Wilma Message Search**, execute the following command:
 java -jar wilma-message-search-1.1.x.jar message.search.conf.properties
 ```
 Note: Use java JDK (with JRE it won't work).
+Note2: In case you use Wilma Message Search Application, you must start this before any other Wilma instance that provide messages for the search.
 
 ## Running/debugging the project
 Use standard Gradle Run/Debug capabilities of your IDE.
