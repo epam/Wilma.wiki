@@ -14,7 +14,7 @@ This element is optional in the stub configuration. If exists, only a single ele
 Element: **interceptor**
 
 An interceptor element holds the definition of a custom interceptor with its own parameters.
-An interceptor class must implement `com.epam.wilma.domain.stubconfig.interceptor.RequestInterceptor`, or `com.epam.wilma.domain.stubconfig.interceptor.ResponseInterceptor` or both.
+An interceptor class must implement `com.epam.wilma.domain.stubconfig.interceptor.RequestInterceptor` or `com.epam.wilma.domain.stubconfig.interceptor.ResponseInterceptor` or both.
 If the given class implements both interfaces then both the request and the response will be available for the interceptor class.
 ```
 <interceptor name="CUSTOM_NAME" class="InterceptorClass">
