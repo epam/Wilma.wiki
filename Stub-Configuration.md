@@ -127,12 +127,12 @@ This element describes a template file and how it should be handled when it is u
 ```
 <template
        name=UNIQUE_NAME_FOR_THIS_TEMPLATE 
-       type=xml|text|html|xmlfile|htmlfile|textfile|external
+       type=text|xmlfile|htmlfile|textfile|external
        resource=xxx />
 ```
-**type** is the type of the resource. in case of text, xml, html, it is embedded (resource contains the value, need some protection, and only the text should be implemented now), other case name of the file
+**type** is the type of the resource. in case of text, it is embedded (resource contains the value), other case (*file) name of the file
 
-in case of external, the resource should be a class name, that class should be loaded and its `String loadTemplateResource(name)` method should be called (interface).
+in case of external, the resource should be a class name, that class should be loaded and its `String loadTemplateResource(name)` method (interface) will be called in order to generate the template.
 
 Resource is always a String (meaning depends on the type).
 
