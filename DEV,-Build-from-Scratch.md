@@ -81,7 +81,7 @@ After run, you should find the just compiled jars in `wilma-test/wilma-test-clie
 To build Wilma functional tests properly, you need Wilma Application and Wilma Test Server running with their default settings on a single machine, and execute the following commands (note, that if you performed the optional wilma-service-api build, you may skip the first command):
 ```
 #create a version of the wilma-service-api first
-./gradlew -b wilma-mock/build.gradle clean build createPom uploadArchives
+./gradlew -b wilma-service-api/build.gradle clean build createPom uploadArchives
 
 #build functional tests
 ./gradlew -b wilma-functionaltest/build.gradle clean build
