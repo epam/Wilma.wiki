@@ -57,13 +57,13 @@ Access to its UI: `http://localhost:1234/index/`
 
 NOTE: Wilma Message Search is a support tool of Wilma, it is not necessary to run, but if you would like to, please remember, that the Message Search Application must be started before Wilma.
 
-### Optional: Building Wilma-Mock for Wilma
+### Optional: Building Wilma-Service-API for Wilma
 This module is separated from Wilma, and can be used in other components/applications those would like to communicate with Wilma effectively. (In the future it will be available in JCenter too.) 
 You may build the module with the following command:
 ```
-./gradlew -b wilma-mock/build.gradle clean build createPom uploadArchives
+./gradlew -b wilma-service-api/build.gradle clean build createPom uploadArchives
 ```
-If everything goes well, you should find the just compiled `wilma-mock` module installed in your local Maven repository, ready to be used by other projects.
+If everything goes well, you should find the just compiled `wilma-service-api` module installed in your local Maven repository, ready to be used by other projects.
 
 ### Optional: Building Wilma Test Client and Test Server for Wilma
 These modules are separated from Wilma. The Test Client and the Test Server together are used for performance tests, and in addition, the Test Server is used for functional tests (see next section).
@@ -78,9 +78,9 @@ You may build these modules with the following command:
 After run, you should find the just compiled jars in `wilma-test/wilma-test-client/build/lib` and `wilma-test/wilma-test-server/build/lib` folders.
 
 ### Optional: Building Functional Tests for Wilma
-To build Wilma functional tests properly, you need Wilma Application and Wilma Test Server running with their default settings on a single machine, and execute the following commands (note, that if you performed the optional wilma-mock build, you may skip the first command):
+To build Wilma functional tests properly, you need Wilma Application and Wilma Test Server running with their default settings on a single machine, and execute the following commands (note, that if you performed the optional wilma-service-api build, you may skip the first command):
 ```
-#create a version of the wilma-mock first
+#create a version of the wilma-service-api first
 ./gradlew -b wilma-mock/build.gradle clean build createPom uploadArchives
 
 #build functional tests
