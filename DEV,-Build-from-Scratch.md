@@ -1,5 +1,5 @@
 # Building the project from scratch
-In case you have a brand new snapshot from the product, and you would like to recreate the product from scratch, the following steps should be done.
+In case you have a brand new snapshot from the product, and you would like to recreate the product from scratch, the following steps should be done. Use latest JDK 8 during the compilation.
 
 **NOTE: THIS DESCRIPTION IS VALID FOR WILMA 1.1 only**
 
