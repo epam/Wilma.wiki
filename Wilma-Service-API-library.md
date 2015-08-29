@@ -1,15 +1,28 @@
-A new library is introduced recently in order to communicate with Wilma Application by using a java library. Its name is *wilma-service.api.jar* right now it is available from the source only. Till it is released officially via JCenter, you can you it in the way described below.
+A new library is introduced recently in order to communicate with Wilma Application by using a java library. Its name is *wilma-service.api.jar* it is available both from the source and can be referenced directly from JCenter.
 
-####Build wilma-service-api from source
+#### Using from JCenter
+Just add it as external reference. In case of gradle build you may do it in the following way:
+
+```
+dependencies {
+    compile "com.epam.wilma:wilma-service-api:1.1.73"
+}
+```
+
+The available versions are accessible [here](https://jcenter.bintray.com/com/epam/wilma/wilma-service-api/).
+
+####Using from Source
+First of all, you need to build wilma-service-api from its source. Please note, that in the sample below, a local repo is used.
+
 ```
 ./gradlew -b wilma-service-api/build.gradle clean build createPom uploadArchives -PlocalRepository=file:///opt/wilma/repo/
 ```
 This will create and install wilma-service-api-1.1.DEV.jar into your local repository. You may specify other local repository path too. 
  
-####Referring to the jar from your build.gradle
+After the build, you may refer to the prepared jar from your build.gradle
 ```
 #note: myLocalRepository should be specified in gradlew command, 
-#      like: /gradlew -PmyLocalRepository=file:///opt/wilma/repo/
+#      like: gradlew -PmyLocalRepository=file:///opt/wilma/repo/
 
 repositories {
     maven { url "${myLocalRepository}" }
@@ -20,6 +33,8 @@ dependencies {
 }
 ```
 #### API calls within your apps
+The following example code shows how to connect to a running Wilma instance, and how to get version information from it.
+
 ```
 
     public void getWilmaVersionInformation() {
