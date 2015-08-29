@@ -3,10 +3,12 @@ In case you have a brand new snapshot from the product, and you would like to re
 
 **NOTE: THIS DESCRIPTION IS VALID FOR WILMA 1.1 only**
 
-### Optional: prepare IDEs
+**NOTE2:** You may investigate [Travis CI configuration file (.travis.yml)](https://github.com/epam/Wilma/blob/master/.travis.yml) too, to get information on how to build Wilma (and its extensions) in a CI environment. You may see latest build log at  Travis CI [here](https://travis-ci.org/epam/Wilma). Meanwhile Travis CI is not yet the official build environment of the tool, provides useful information to you in case you would like to build Wilma.
+
+### Optional Build Step: prepare IDEs
 Execute `gradlew cleanIdea idea` or `gradlew cleanEclipse eclipse` targets to generate IDE (IntelliJ or Eclipse) specific files.
  
-### Optional: Using Build Number
+### Optional Build Step: Using Build Number
 By default all module will get build number = `DEV`, like `wilma-1.1.DEV.jar`. In case you would like to distinguish between your builds, just add `buildNumber` parameter to the build command. Example parameter usage for Jenkins jobs:
 ```
 -PbuildNumber=${BUILD_NUMBER}
@@ -19,7 +21,7 @@ you need to add `localRepository` parameter to the build command. Example parame
 ```
 -PlocalRepository=file:///opt/wilma/repo/
 ``` 
-### Optional: Building browsermob-proxy for Wilma
+### Optional Build Step: Building browsermob-proxy for Wilma
 This module is separated within and from Wilma. Wilma use this module as an external module, the official Wilma release use this module from **JCenter** repository. In case of local build, and when the `browsermob-proxy` folder content is not changed, you should skip this build step completely. The latest git version may not work as expected (as it is unstable), using the official version from JCenter (stable) is highly recommended.
 In case you insist on rebuilding Wilma fully, including this module, or something is changed within `browsermob-proxy` folder, you may rebuild the module with the following command:
 ```
@@ -57,7 +59,7 @@ Access to its UI: `http://localhost:1234/index/`
 
 NOTE: Wilma Message Search is a support tool of Wilma, it is not necessary to run, but if you would like to, please remember, that the Message Search Application must be started before Wilma.
 
-### Optional: Building Wilma-Service-API for Wilma
+### Optional Build Step: Building Wilma-Service-API for Wilma
 This module is separated from Wilma, and can be used in other components/applications those would like to communicate with Wilma effectively. (In the future it will be available in JCenter too.) 
 You may build the module with the following command:
 ```
@@ -65,7 +67,7 @@ You may build the module with the following command:
 ```
 If everything goes well, you should find the just compiled `wilma-service-api` module installed in your local Maven repository, ready to be used by other projects.
 
-### Optional: Building Wilma Test Client and Test Server for Wilma
+### Optional Build Step: Building Wilma Test Client and Test Server for Wilma
 These modules are separated from Wilma. The Test Client and the Test Server together are used for performance tests, and in addition, the Test Server is used for functional tests (see next section).
 You may build these modules with the following command:
 ```
@@ -77,8 +79,8 @@ You may build these modules with the following command:
 ```
 After run, you should find the just compiled jars in `wilma-test/wilma-test-client/build/lib` and `wilma-test/wilma-test-server/build/lib` folders.
 
-### Optional: Building Functional Tests for Wilma
-To build Wilma functional tests properly, you need Wilma Application and Wilma Test Server running with their default settings on a single machine, and execute the following commands (note, that if you performed the optional wilma-service-api build, you may skip the first command):
+### Optional Build Step: Building Functional Tests for Wilma
+To build Wilma functional tests properly, you need **Wilma Application** and **Wilma Test Server** running with their default settings on a single machine, and execute the following commands (note, that if you performed the optional wilma-service-api build, you may skip the first command):
 ```
 #create a version of the wilma-service-api first
 ./gradlew -b wilma-service-api/build.gradle clean build createPom uploadArchives
