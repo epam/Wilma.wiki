@@ -47,3 +47,10 @@ After displaying the network details of the running image, first Wilma Message S
 ## Additional Information
 Wilma is installed in `/data/wilma/`, Wilma Message Search is installed in `/data/wilma-ms/` folders. Nohup.out txt file is in use for both applications during the execution. 
 
+## Crating you own Docker image
+The `Dockerfile` and the start scripts can be found at `config/docker` folder in source repository. So for example, you can recreate the Wilma image by using the following commands:
+```
+cd config/docker
+docker build -t <your-own-repo-name> -f Dockerfile-Wilma .
+```
+Also, you may create you own setup based on the offered images.
