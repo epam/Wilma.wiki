@@ -67,7 +67,7 @@ WILMA_MS_MX_SIZE         | <not set>                      | -e WILMA_MS_MX_SIZE=
 WILMA_MS_JMX_PORT        | <not set>                      | -e WILMA_MS_JMX_PORT=9010 -p 9010
 ```
 
-## Creating you own Docker image (note: it is not yet on master, only on docker branch!)
+## Creating you own Docker image
 The `Dockerfile` and the start scripts can be found at `config/docker` folder in source repository. So for example, you can recreate the Wilma image by using the following commands:
 ```
 cd config/docker
