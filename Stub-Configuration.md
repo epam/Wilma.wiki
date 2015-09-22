@@ -4,6 +4,8 @@ The most important part of the Stub part is its configuration. When the approach
 - It must be easy to implement and use
 - It must be easy to change the configuration on the fly (during run-time), even for temporary configs.
 
+An XML based approach was selected, see details about the XML content below.
+ 
 ***
 Main elements: **wilma-stub, dialog-descriptor and template-descriptor**
 ```
