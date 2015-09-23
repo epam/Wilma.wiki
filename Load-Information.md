@@ -22,7 +22,7 @@ The direct URL of this information is `http://wilmaurl:port/config/public/actua
 ## Wilma Message Search - load information
 
 Wilma Message Search provides the size information of communication queue.
-The direct URL of this information is `http://&lt;message-searchurl:port&gt;/loadinformation`, and the answer will be a JSON object.
+The direct URL of this information is `http://message-searchurl:port/loadinformation`, and the answer will be a JSON object.
 ```
 {
    "loadInformation":<size_of_communication_queue, 0 is the lowest>
