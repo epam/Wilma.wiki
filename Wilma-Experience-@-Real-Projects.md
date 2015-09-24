@@ -1,5 +1,9 @@
 This page describes some special cases when using Wilma as a stub/proxy on different projects. (Reverse order of experience, newest things are on the top.)
 
+#### In log I see several “XML Parser does not recognize the feature http://xml.org/sax/features/validation” log entries
+This is a warning message of a 3rd party lib, nothing else. See details about this issue here: http://stackoverflow.com/questions/31612351/upgrading-saxon-in-servingxml-results-in-xml-parser-does-not-recognize-the-feat 
+It is not harming, please leave with it.
+
 #### Sometimes we receive response, with response code -998. What does it mean?
 Wilma's proxy has a timeout value that is 60000 msec (= 1 minute). Timeout in Wilma (actually in its browsermob-proxy module) cause the situation when Wilma sends -998 status code back to the originator of the request. Please note the after the release of Wilma-1.1.27, the timeout was increased to 4 minutes. 
 
