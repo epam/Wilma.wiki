@@ -29,9 +29,9 @@ In case you insist on rebuilding Wilma fully, including this module, or somethin
 ```
 If everything goes well, you should find the just compiled `browsermob-proxy` module installed in your local Maven repo at C:/tmp/myRepo folder (or in the local repository you specified with the -PlocalRepository parameter).
 
-Before moving to the next step, you need to modify `wilma-application/modules/wilma-browsermob-integration/build.gradle` file, and use the same version you built instead of the official version (quote from that file). 
+Before moving to the next step, you need to modify `wilma-application/modules/wilma-browsermob-integration/build.gradle` file, and use the same version you built instead of the official version (quote from that file, the version should be set to 2.0-beta-8-wilma-1.1.DEV). 
 ```
-  compile ('com.epam.wilma:browsermob-proxy:2.0-beta-8-wilma-1.0.8'){
+  compile ('com.epam.wilma:browsermob-proxy:2.0-beta-8-wilma-1.1.32'){
 ```
 
 ### Building Wilma
