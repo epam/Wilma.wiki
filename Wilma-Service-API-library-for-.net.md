@@ -1,0 +1,32 @@
+A new library is introduced recently in order to communicate with Wilma Application by using a .net package. 
+
+Its name is *wilma-service-api-net*, and it is available both from the source and can be referenced directly from NuGet.
+
+#### Using from NuGet
+Get wilma-service-api-net from **NuGet**, type into Package Manager Console and run: **Install-Package wilma-service-api-net**
+
+Reference to wilma-service-api-net:
+```
+using epam.wilma_service_api;
+```
+
+The available versions are accessible [here](https://www.nuget.org/packages/wilma-service-api-net/).
+
+#### Using from Source
+First of all, you need to build wilma-service-api-net from its source. To build it easily, just use Visual Studio Community Edition 2015, open the solution file from wilma-service-api-net folder, and build it.
+Command line build is also possible on both Windows (by using MSBuild.exe) and on Linux platforms (using monodevelop and xbuild). 
+
+#### API calls within your apps
+The following example code shows how to connect to a running Wilma instance, and how to get version information from it.
+
+```
+// Create WilmaServiceConfig, and WilmaService
+var wsConf = new WilmaServiceConfig("host_name", portnumber);
+var ws = new WilmaService(wsConf, new Logger());
+
+// Call the first API method to see if wilma is running:
+ws.GetVersionInformationAsync().ContinueWith(res => { Console.WriteLine(res.Result); });    
+```
+
+## Available API calls right now
+API documentation is generated from the XML comments, placed in the code. The XML doc is converted to Markdown (MD) by the Vsxmd 1.1.0 NugetPackage. See [the generated API description here].(https://github.com/epam/Wilma/blob/master/wilma-service-api-net/README-API.md)
