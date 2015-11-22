@@ -29,4 +29,4 @@ ws.GetVersionInformationAsync().ContinueWith(res => { Console.WriteLine(res.Resu
 ```
 
 ## Available API calls right now
-API documentation is generated from the XML comments, placed in the code. The XML doc is converted to Markdown (MD) by the Vsxmd 1.1.0 NugetPackage. See [the generated API description here].(https://github.com/epam/Wilma/blob/master/wilma-service-api-net/README-API.md)
+API documentation is generated from the XML comments, placed in the code. The XML doc is converted to Markdown (MD) by the Vsxmd 1.1.0 NugetPackage. See [the generated API description here](https://github.com/epam/Wilma/blob/master/wilma-service-api-net/README-API.md).
