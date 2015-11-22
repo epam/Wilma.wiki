@@ -1,7 +1,7 @@
 # Building the project from scratch
 In case you have a brand new snapshot from the product, and you would like to recreate the product from scratch, the following steps should be done. Use latest JDK 8 during the compilation.
 
-**NOTE: THIS DESCRIPTION IS VALID FOR WILMA 1.1 only**
+**NOTE: THIS DESCRIPTION IS VALID FOR WILMA 1.1 and above only**
 
 **NOTE2:** You may investigate [Travis CI configuration file (.travis.yml)](https://github.com/epam/Wilma/blob/master/.travis.yml) too, to get information on how to build Wilma (and its extensions) in a CI environment. You may see latest build log at  Travis CI [here](https://travis-ci.org/epam/Wilma). Meanwhile Travis CI is not yet the official build environment of the tool, provides useful information to you in case you would like to build Wilma.
 
