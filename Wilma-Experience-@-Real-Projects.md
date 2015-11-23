@@ -1,5 +1,13 @@
 This page describes some special cases when using Wilma as a stub/proxy on different projects. (Reverse order of experience, newest things are on the top.)
 
+#### Cannot connect to kickbox.io, unable to find certification path to requested target
+In a SUT->Wilma->kickbox.io configuration, connection from SUT was failed with: 
+```
+path building failed: sun.security.provider.certpath.SunCertPathBuilderException: 
+unable to find valid certification path to requested target at sun.security.validator.PKIXValidator.doBuild
+```
+The problem was that kickbox.io uses SSL communication and SUT were unable to connect to. The solution was to get the its certificate, add to jks that is used by Wilma (see how to start Wilma with keyStore information [here](http://epam.github.io/Wilma/endusers/configuration_and_setup.html), at **Running Wilma** section), and the certification to **wilma.jks** file too (can be found in certificate folder), that is used as trustStore for SUT (see more information [here](http://epam.github.io/Wilma/endusers/configuration_and_setup.html), at **Configuring a Java client application to use Wilma as a proxy** section). After restart of SUT and Wilma with the updated keyStore and trustStore, the issue disappeared.
+
 #### In log I see several “XML Parser does not recognize the feature http://xml.org/sax/features/validation” log entries
 This is a warning message of a 3rd party lib, nothing else. See details about this issue here: http://stackoverflow.com/questions/31612351/upgrading-saxon-in-servingxml-results-in-xml-parser-does-not-recognize-the-feat 
 It is not harming, please leave with it.
