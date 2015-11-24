@@ -34,5 +34,5 @@ This information is located on the Application Log page of Wilma Message Search 
 
 ## Monitoring status
 
-Based on the information above, it is possible to see what is happening within Wilma and Wilma Message Search. See an example picture that was generated with Consul/Graphana solution (items on the left use left axis, items on the right use right axis):
+Based on the information above, it is possible to see what is happening within Wilma and Wilma Message Search. See an example picture that was generated with Consul/Graphana solution (conuntOfMessages, deletedFilesCount on the right axis, other items on the left axis):
 ![Wilma stats](http://epam.github.io/Wilma/wikiimages/wilma_stats.png)
