@@ -1,6 +1,8 @@
 ## Approach
 Wilma and Wilma Message Search applications are designed for use in Software Development environments, never use it in production environment. Also it is designed in a way, that End-Users must know exactly what they do when they set-up these applications, and log the traffic. Because of the above no security is build into these applications, all settings are available for everybody who can reach the instances, without any restriction. When any kind of access restriction added to the product, it is not to increase security, rather decrease accidental setup changes, that may drastically influence the proxy and stub behavior of Wilma.
 
+Note: **WARNING!** Wilma is capable to act as **Man-In-The-Middle (MiM) for SSL and 2-way-SSL connections**. You must not use it in production environment, and must not use in case sensitive information is transferred within such channels - because Wilma will decrypt and log those messages in plain text. Use in Development/Test environment and don't use production data for developing/testing applications.   
+
 #### Host Based Access Limitation
 Wilma supports a host based security solution, that restricts access to:
 *   Wilma's internal settings (basically the buttons on /index page) .
