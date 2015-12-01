@@ -17,14 +17,14 @@ By default all module will get build number = `DEV`, like `wilma-1.1.DEV.jar`. I
 ```
 
 ### Using local repository
-Some of the modules (*browsermob-proxy*, *wilma-mock* and *wilma-autotest*) use local Maven repository to store the built module. By default the build scripts are prepared to use `C:/tmp/myRepo` folder and **Windows** machine.
+Some of the modules (*browsermob-proxy-for-Wilma*, *wilma-service-api* and *wilma-autotest*) use local Maven repository to store the built module. By default the build scripts are prepared to use `C:/tmp/myRepo` folder and **Windows** machine.
 If you work under Linux, or would like to use another folder for the local Maven repository, 
 you need to add `localRepository` parameter to the build command. Example parameter usage on Linux, and use `/opt/wilma/repo` folder as your local Maven repository:
 ```
 -PlocalRepository=file:///opt/wilma/repo/
 ``` 
 ### Optional Build Step: Building browsermob-proxy for Wilma
-This module is separated within and from Wilma. Wilma use this module as an external module, the official Wilma release use this module from **JCenter** repository. In case of local build, and when the `browsermob-proxy` folder content is not changed, you should skip this build step completely. The latest git version may not work as expected (as it is unstable), using the official version from JCenter (stable) is highly recommended.
+This module is separated within and from Wilma. Wilma use this module as an external module, the official Wilma release use this module from **JCenter** repository. In case of local build, and when the `browsermob-proxy` folder content is not changed, you should skip this build step completely. The latest git version may or may not work (as it is not released), using the official version from JCenter (stable) is highly recommended.
 In case you insist on rebuilding Wilma fully, including this module, or something is changed within `browsermob-proxy` folder, you may rebuild the module with the following command:
 ```
 ./gradlew -b browsermob-proxy/build.gradle clean build createPom uploadArchives -x checkstyleMain -x checkstyleTest
@@ -111,7 +111,7 @@ xbuild wilma-service-api-nuget-test-console-app.sln
 If everything goes well, you should find the just compiled `wilma-service-api` dll available.
 
 ### Optional Build Step: Building Wilma Test Client and Test Server for Wilma
-These modules are separated from Wilma. The Test Client and the Test Server together are used for performance tests, and in addition, the Test Server is used for functional tests (see next section).
+These modules are separated from Wilma. The Test Client and the Test Server together are used for performance tests, and in addition, the Test Server is used for integration/functional tests (see next section).
 You may build these modules with the following command:
 ```
 #create test client
@@ -122,7 +122,7 @@ You may build these modules with the following command:
 ```
 After run, you should find the just compiled jars in `wilma-test/wilma-test-client/build/lib` and `wilma-test/wilma-test-server/build/lib` folders.
 
-### Optional Build Step: Building Functional Tests for Wilma
+### Optional Build Step: Building Integration/Functional Tests for Wilma
 To build Wilma functional tests properly, you need **Wilma Application** and **Wilma Test Server** running with their default settings on a single machine, and execute the following commands (note, that if you performed the optional wilma-service-api build, you may skip the first command):
 ```
 #create a version of the wilma-service-api first
