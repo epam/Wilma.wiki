@@ -13,7 +13,7 @@ This is a warning message of a 3rd party lib, nothing else. See details about th
 It is not harming, please leave with it.
 
 #### Sometimes we receive response, with response code -998. What does it mean?
-Wilma's proxy has a timeout value that is 60000 msec (= 1 minute). Timeout in Wilma (actually in its browsermob-proxy module) cause the situation when Wilma sends -998 status code back to the originator of the request. Please note the after the release of Wilma-1.1.27, the timeout was increased to 4 minutes. 
+(In the past) Wilma's proxy had a timeout value that is 60000 msec (= 1 minute). Timeout in Wilma (actually in its browsermob-proxy module) causes the situation when Wilma sends -998 status code back to the originator of the request. Please note the after the release of Wilma-1.1.27, the timeout was increased to 4 minutes, and after Wilma 1.2.x, a new ´proxy.request.timeout´ property was introduced in Wilma configuration file, that defaults to 20 seconds. It is up-to-you now to set the default proxy timeout. 
 
 #### If we have many messages, how to detect which msg type caused majority of the requests?
 
