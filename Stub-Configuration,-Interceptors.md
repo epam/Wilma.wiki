@@ -22,3 +22,8 @@ If the given class implements both interfaces then both the request and the resp
     <param .../>
 </interceptor>
 ```
+
+***
+Examples
+
+You may find some example interceptor classes [here](https://github.com/epam/Wilma/tree/master/wilma-functionaltest/resources/interceptor/usage) as part of the Wilma functional tests.
