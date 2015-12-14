@@ -1,4 +1,4 @@
-#### Message Naming Convention
+#### Naming Convention for the Logged Messages
 
 Both request and response HEADER and BODY is logged as plain text, 1 file per message. 
 
