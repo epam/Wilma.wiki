@@ -1,4 +1,4 @@
-This page describes the problems Wilma Users faced with, together with the solution of the specific problem. (Reverse order, newest things are on the top.)
+This page describes the issues Wilma Users faced with, together with the solution of the specific issue. (Reverse order, newest things are on the top.)
 
 #### Cannot connect to kickbox.io, unable to find certification path to requested target
 In a SUT->Wilma->kickbox.io configuration, connection from SUT was failed with: 
