@@ -42,5 +42,5 @@ You may use `getBody()` to get the actual body content, that will be written as 
 `setBody(String body)` to set the Body content, that will be written into the log file, but this method
 does NOT alter the body that will be sent back to the requestor.
 
-The `setNewBody(byte[] newBody, String newBodyReadable)` sets the response body. The first argument will be sent as response, as it is, so must be well prepared (for example zipped, if necessary), meanwhile the second argument will be used to write the message into the log.
+The `setNewBody(byte[] newBody, String newBodyReadable)` sets the response body. The first argument will be sent as response, as it is, so must be well prepared (for example zipped, if necessary), meanwhile the second argument will be used to write the message into the log (setBody method is called).
 
