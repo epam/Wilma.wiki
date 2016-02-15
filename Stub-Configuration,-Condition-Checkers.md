@@ -203,3 +203,6 @@ The `SessionIdChecker` class checks if the request contains a header with the gi
     <param name="SESSION-ID" value="something"/>
 </condition>
 ```
+## Other Checkers
+#### Always True/False Checkers
+The `AlwaysTrueChecker` and the `AlwaysFalseChecker` built in condition classes - as their name suggest - will return with true/false result, always. Can be used for testing purposes, and when a request condition part should always be evaluated as true (or false).
