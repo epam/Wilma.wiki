@@ -5,7 +5,7 @@ Just add it as external reference. In case of gradle build you may do it in the 
 
 ```
 dependencies {
-    compile "com.epam.wilma:wilma-service-api:1.1.73"
+    compile "com.epam.wilma:wilma-service-api:1.4.173"
 }
 ```
 
