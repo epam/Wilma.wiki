@@ -17,7 +17,7 @@ First of all, you need to build wilma-service-api from its source. Please note, 
 ```
 ./gradlew -b wilma-service-api/build.gradle clean build createPom uploadArchives -PlocalRepository=file:///opt/wilma/repo/
 ```
-This will create and install wilma-service-api-1.1.DEV.jar into your local repository. You may specify other local repository path too. 
+This will create and install wilma-service-api-1.x.DEV.jar into your local repository. You may specify other local repository path too. 
  
 After the build, you may refer to the prepared jar from your build.gradle
 ```
@@ -29,9 +29,10 @@ repositories {
 }
 
 dependencies {
-    compile "com.epam.wilma:wilma-service-api:1.1.DEV"
+    compile "com.epam.wilma:wilma-service-api:1.x.DEV"
 }
 ```
+Note: you may find the actual value of '1.x' as `ext.wilmaVersion` property value in `common.gradle` file.
 #### API calls within your apps
 The following example code shows how to connect to a running Wilma instance, and how to get version information from it.
 
