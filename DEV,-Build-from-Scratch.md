@@ -132,7 +132,19 @@ To build Wilma functional tests properly, you need **Wilma Application** and **W
 ./gradlew -b wilma-functionaltest/build.gradle clean build
 
 ```
-In case you would like to execute the functional tests, use this command:
+In case you would like to execute the functional tests, start Wilma, with default settings, start Wilma Test Server, set their IPs properly (`wilma.host` and `wilma.test.server.host` properties) in `wilma-functionaltest\src\main\resources\wilma-test.properties` file, and start the functional test with this command:
 ```
-./gradlew -b wilma-functionaltest/build.gradle clean run -Pwilmahost=hostname_where_wilma_is_running
+./gradlew -b wilma-functionaltest/build.gradle clean run
+```
+All tests must be green (you may get the results by opening `wilma-functionaltest\build\gepard-result\html\index.html`). Running everything using `localhost`, one of the tests may become not applicable, others still must stay green. 
+If you get any other results, either your test environment setup is not perfect, or you made not really perfect changes on the files.
+
+### Optional Build Step: Building Wilma Extras
+There are some example plugins developed, and freely available for use and investigate how a certain solution was developed, in `wilma-extras` folder. To build those extras, use the following commands:
+```
+# you must have Wilma itself compiled and packaged, as all extras use its jar file
+./gradlew clean build release
+
+# and after the Wilma build you may compile the extras
+./gradlew -b wilma-extras/short.circuit/build.gradle build
 ```
