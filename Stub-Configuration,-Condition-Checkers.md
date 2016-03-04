@@ -39,6 +39,27 @@ The `OrRegExpChecker.class` processes the request's headers and the request's bo
 	...
 </condition>
 ```
+## Method checkers
+These condition checker classes can be used if the request method is the expected one or not. The follwing methods can be checked:
+```
+GET     ->  <condition class="GetMethodChecker" />
+POST    ->  <condition class="PostMethodChecker" />
+PUT     ->  <condition class="PutMethodChecker" />
+DELETE  ->  <condition class="DeleteMethodChecker" />
+HEAD    ->  <condition class="HeadMethodChecker" />
+OPTIONS ->  <condition class="OptionsMethodChecker" />
+```
+In case you need combinations, like both GET and POST is ok, then use the
+```
+<or>
+    <condition class="GetMethodChecker" />
+    <condition class="PostMethodChecker" />
+</or>
+```
+approach.  
+
+Note: These condition checker classes are available since V1.5.x, before that, it can be used as external condition checker classes.
+
 ## Header checkers
 #### Header parameter checker
 This condition checker class provides the possibility to check if a request header exactly matches the given value. The `HeaderParameterChecker.class` can be configured with more than one parameter as the following xml snipplet presents. In the parameter the name attribute should be the header key/name and the value attribute should be the desired header value.
