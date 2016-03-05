@@ -115,3 +115,5 @@ The following example code shows how to connect to a running Wilma instance, and
 | | GET | **dropAllStubConfig()** |
 | &lt;Wilma-UI-URL&gt;/config/public/livesequences | GET | **JSONOBject getSequencesLiveInformation()** |
 
+## Stub Configuration via API
+Since 1.5.x version, further possibilities are available, see: [this page](https://github.com/epam/Wilma/wiki/Stub-Configuration,-via-API)
