@@ -23,9 +23,12 @@ Main elements: **wilma-stub, dialog-descriptor and template-descriptor**
          </condition-templates>
 </wilma-stub>
 ```
-The stub configuration contains several **dialog-descriptors** that describes a request-response pair - with what response the stub should answer in case of a specific request. Its **name** should be meaningful and unique.
 
-The **template-descriptor** part contains many template definitions, and methods how the actual template elements should be filled. The same physical response template can be used by several template-descriptors, as the same template - by using different fill methods - can be used for different purposes.
+***
+Element: **dialog-descriptor**
+The stub configuration contains several **dialog-descriptors** that describes a request-response pair - with what response the stub should answer in case of a specific request. 
+
+Its **name** should be meaningful and unique.
  
 **usage** is optional, default value: always, 
    - _always_ means this dialog descriptor is valid when Wilma is running. 
@@ -121,6 +124,11 @@ template-formatters and template-formatter-set-invokers can be mixed, as necessa
 **template-formatter-set-invokers** just applies the specific template-formatter-set on the resource.
 
 Pls note, that by referring to itself, an endless loop can be configured -> this is checked and forbidden by Wilma.
+
+***
+Element: **template-descriptor**
+
+The **template-descriptor** part contains many template definitions, and methods how the actual template elements should be filled. The same physical response template can be used by several template-descriptors, as the same template - by using different fill methods - can be used for different purposes.
 
 ***
 Element: **template**
