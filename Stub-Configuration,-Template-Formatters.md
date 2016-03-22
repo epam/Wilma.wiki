@@ -1,5 +1,5 @@
 ## Template Formatters
-Wilma offers the possibilty of using both internal and external template formatters. In following sections, the built-in formatter classes are explained.
+Wilma offers the possibilty of using both internal and external template formatters. In following sections, the built-in (internal) formatter classes are explained, and at the end of the page, you will find info about the external template formatters.
 
 ## XSL based XML template formatter
 `XslBasedTemplateFormatter.class` creates an XML response based on an XSL file and template XML using the request body. The template XML file should be configured as a template and the XSL file as parameter of the template formatter element in the stub configuration.
@@ -139,6 +139,7 @@ NOTE: when multiple messages have the same identifier only the latest version of
 <xsl:param name="currency" select="$AuthenticationRequest//ns5:UserToken" /> 
 <xsl:param name="UserName" select="$request//ns5:UserName" />
 ```
+
 #### JSON PATH transformation
 `SequenceAwareJsonTemplateFormatter`: Unlike XSL transformation JSON used the template itself to define the transformation rules, that's the same as the non-sequence-aware JSON formatter. However in the template we can refer the previous messages with their name by putting it after the $ mark.
 ```
@@ -147,6 +148,23 @@ NOTE: when multiple messages have the same identifier only the latest version of
    "same_id_but_different_reference" : "$request.user_data.id",
    "previous_data" : "$PreviouseRequest.content.user.previous_data"
 }
+```
 
+## External Template Formatters
+By implementing the `com.epam.wilma.domain.stubconfig.dialog.response.template.TemplateFormatter` interface, it is possible to create your own/custom template formatter. The interface has one method to be implemented, that is the following:
+```
+    /**
+     * Formats a template with the given parameters.
+     *
+     * @param wilmaRequest     is a specific object, which contains the request headers and the uncompressed request body.
+     * @param resp             is the HttpServletResponse itself, offering the possibility of setting response attributes directly
+     * @param templateResource is the specified template which will be modified by the formatter
+     * @param params           is the necessary parameters of the template formatter class
+     * @return with the formatted template resource
+     * @throws Exception if error occurs, it will be caught by the stub mechanism
+     */
+    byte[] formatTemplate(WilmaHttpRequest wilmaRequest, final HttpServletResponse resp,
+                          byte[] templateResource, final ParameterList params) throws Exception;
 
-
+```
+If you implement it, and upload it as template-formatter class (or jar), you may use your template-formatter class in stubConfig.xml files.
