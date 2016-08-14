@@ -5,11 +5,11 @@ Just add it as external reference. In case of gradle build you may do it in the 
 
 ```
 dependencies {
-    compile "com.epam.wilma:wilma-service-api:1.4.173"
+    compile "com.epam.wilma:wilma-service-api:1.5.177"
 }
 ```
 
-The available versions are accessible [here](https://jcenter.bintray.com/com/epam/wilma/wilma-service-api/).
+The *available versions* are accessible [here](https://jcenter.bintray.com/com/epam/wilma/wilma-service-api/).
 
 ####Using from Source
 First of all, you need to build wilma-service-api from its source. Please note, that in the sample below, a local repo is used.
