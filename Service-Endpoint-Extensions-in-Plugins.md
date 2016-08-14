@@ -94,3 +94,5 @@ In response, Wilma will show the map of external services. See example below, wh
 Further Examples
 --
 For example usage, see `wilma-examples` folder, where there are 2 example Wilma plugins, and both of them uses this new feature.
+ - Example1: [Look-and-say Service](https://github.com/epam/Wilma/tree/master/wilma-extras/lookandsay.service)
+ - Example2: [ShortCircuit](https://github.com/epam/Wilma/tree/master/wilma-extras/short.circuit)
