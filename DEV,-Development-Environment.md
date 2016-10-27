@@ -74,3 +74,7 @@ chmod 755 ./gradlew
 #run functional test
 ./gradlew -b wilma-functionaltest/build.gradle clean run -PlocalRepository=file:///opt/wilma/repo/ -Pwilmahost=localhost -PbuildTag=$BUILD_NUMBER
 ```
+
+- Deploy to Continuous Test Environment
+
+See more information on how the compiled WIlma components are deployed and started on the test environment [here](https://github.com/epam/Wilma/tree/master/config/environment).
