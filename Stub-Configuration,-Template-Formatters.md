@@ -150,6 +150,16 @@ NOTE: when multiple messages have the same identifier only the latest version of
 }
 ```
 
+## Header manipulation
+You may set response headers by using the built in `HeaderFormatter` class (since V1.5), where the param name is used as name of the header, and value is used as value of the header, like:
+
+```
+<template-formatter class="HeaderFormatter">
+	<param name="myHeaderName" value="myHeaderValue" />
+	<param name="anotherHeaderName" value="anotherHeaderValue"/>
+</template-formatter> 
+```
+
 ## External Template Formatters
 By implementing the `com.epam.wilma.domain.stubconfig.dialog.response.template.TemplateFormatter` interface, it is possible to create your own/custom template formatter. The interface has one method to be implemented, that is the following:
 ```
