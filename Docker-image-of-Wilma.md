@@ -38,7 +38,8 @@ The default UI port of **Wilma** is 1234 (so the UI is available: `http://ip-of-
 The default UI port of **Wilma Message Search** is 9093 (so the UI is available: `http://ip-of-the-running-docker-image:9093/`).
 
 ## Accessing data within container
-Wilma is installed in `/data/wilma/`, Wilma Message Search is installed in `/data/wilma-ms/` folder. Based in this, you may access any file you are interested in. For example, to have access to Wilma application log that is located at `/data/wilma/logs/app` folder, just add `-v /data/wilma/logs/app` to the docker command, and you will see the file at `/var/lib/docker/vfs/dir/<volume>` folder of the host. 
+Wilma is installed in `/data/wilma/`, Wilma Message Search is installed in `/data/wilma-ms/` folder. Based in this, you may access any file you are interested in. For example, to have access to Wilma application log that is located at `/data/wilma/logs/app` folder, just add `-v /data/wilma/log/app` to the docker command, and you will see the file at `/var/lib/docker/volumes/<latest-volume>/_data` folder of the host. 
+Note: Using  `-v folder-on-your-host:/data/wilma/log/app` is even better to get access to the log - that will be available within the `folder-on-your-host`. 
 
 ## Using folders from the host
 Sometimes it is necessary to provide access from the host to the container, for example when you would like to use (and keep) your own configuration files, or preserve the messages. 
