@@ -42,6 +42,8 @@ Wilma is installed in `/data/wilma/`, Wilma Message Search is installed in `/dat
 
 Note: Using  `-v folder-on-your-host:/data/wilma/log/app` is even better to get access to the log - that will be available within the `folder-on-your-host`. 
 
+Note2: Using an alternative approach `wget <wilma-container-ip>:1234/config/public/logs/wilmalog.txt?source=true` you may get the log file too. 
+
 ## Using folders from the host
 Sometimes it is necessary to provide access from the host to the container, for example when you would like to use (and keep) your own configuration files, or preserve the messages. 
 
