@@ -58,7 +58,7 @@ WILMA_CONFIGURATION      | wilma.conf.properties        | -e WILMA_CONFIGURATION
 WILMA_MX_SIZE            | <not set>                    | -e WILMA_MX_SIZE=-Xmx8G
 WILMA_KEYSTORE           | <not set>                    | -e WILMA_KEYSTORE=-Djavax.net.ssl.keyStore=/data/certificate/your.jks -v /path/to/your/keystore/file/on/host:/data/certificate
 WILMA_KEYSTORE_PASSWORD  | <not set>                    | -e WILMA_KEYSTORE_PASSWORD=-Djavax.net.ssl.keyStorePassword=password_for_your_jks
-WILMA_JMX_PORT           | <not set>                    | -e WILMA_JMX_PORT=9011 -p 9011
+WILMA_JMX_PORT           | <not set>                    | -e WILMA_JMX_PORT=9011 --publish 9011 -p 9011:9011
 ```
 
 ## Available configuration possibilities of Wilma Message Search
@@ -76,7 +76,7 @@ When you start the container, Wilma instance is available by using the container
 ```
 docker run --publish 1234 --publish 9092 -p 1234:1234 -p 9092:9092 -t -v ...
 ```
-So with `--publish` and with `-p` parameters it is possible to make these main ports available from the host. By using this approach, from anywhere on the newtwork that can reach the Host can use the Wilma instance within the docker container too. Additional ports can be published too by using the same approach (like JMX port).
+So with `--publish` and with `-p` parameters it is possible to make these main ports available from the host. By using this approach, from anywhere on the network that can reach the Host can use the Wilma instance within the docker container too. Additional ports can be published too by using the same approach (like JMX port).
 
 ## Creating you own Docker image
 The `Dockerfile` and the start scripts can be found at `config/docker` folder in source repository. So for example, you can recreate the Wilma image by using the following commands:
