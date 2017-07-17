@@ -92,10 +92,13 @@ Here some further information is stored for those who maintain the docker images
 # build docker images
 docker build -t epam/wilma -f Dockerfile-Wilma .
 docker build -t epam/wilma-with-message-search -f Dockerfile-Wilma_and_Wilma_Message_Search .
+
 # tag images with specific version
 docker tag <$imageID> epam/wilma:<version>
+
 # see what is running
 docker ps
+
 # kill a running container
 docker kill <$imageID>
 ```
