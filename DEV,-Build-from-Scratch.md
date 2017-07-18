@@ -149,4 +149,5 @@ There are some example plugins developed, and freely available for use and inves
 ./gradlew -b wilma-extras/short.circuit/build.gradle build
 ./gradlew -b wilma-extras/lookandsay.service/build.gradle build
 ./gradlew -b wilma-extras/replicator/build.gradle clean build
+./gradlew -b wilma-extras/bulkhead/build.gradle clean build
 ```
