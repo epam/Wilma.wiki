@@ -78,6 +78,42 @@ docker run --publish 1234 --publish 9092 -p 1234:1234 -p 9092:9092 -t -v ...
 ```
 So with `--publish` and with `-p` parameters it is possible to make these main ports available from the host. By using this approach, from anywhere on the network that can reach the Host can use the Wilma instance within the docker container too. Additional ports can be published too by using the same approach (like JMX port).
 
+## Example usage
+Let say you have this folder in your Host where you would like to put the `wilma.conf.properties` and the templates and so on: `~/test-data/wilma-conf`, and Wilma should see this folder as `/data/configuration` within the container. Do the followings:
+
+1.	put your `wilma.conf.properties` file into `~/test-data/wilma-conf`
+2.	put your `stubConfig.xml` into `~/test-data/wilma-conf`
+3.	create the following folders within `~/test-data/wilma-conf`: 
+```
+	config/condition-checkers
+	config/formatters
+	config/interceptors
+	config/jar
+	config/sequence-handlers
+	config/templates
+```
+4.	put your template files into `~/test-data/wilma-conf/config/templates`
+5.	edit your `wilma.conf.properties` and set the followings: 
+```
+	log.folder=/data/configuration/messages
+	stub.descriptors.path=/data/configuration
+	stub.descriptors.cache.path=/data/configuration/config/cache/stub_descriptors
+	stub.template.path=/data/configuration/config/templates
+	stub.condition.checker.path=/data/configuration/config/condition-checkers
+	stub.template.formatter.path=/data/configuration/config/formatters
+	stub.interceptor.path=/data/configuration/config/interceptors
+	stub.jar.path=/data/configuration/config/jar
+	stub.sequence.handler.path=/data/configuration/config/sequence-handlers
+```
+6.	check that Wilma is not running -> use `docker ps` command, and if there is any running Wilma container, kill it with `docker kill <ContainerId>` command
+7.	start Wilma container: `docker run -t --publish 1234 --publish 9092 -p 1234:1234 -p 9092:9092 -e WILMA_CONFIGURATION=/data/configuration/wilma.conf.properties -v ~/test-data/wilma-conf:/data/configuration`
+
+With this setting, you will reach *Wilma UI* from on both inside the Host by using `http://<Container-IP>:1234/index` and from outside of the Host by using `http://<Host-IP>:1234/index` URLs.
+
+The same way, *the proxy port of Wilma* will be available by using `<Container-IP>:9092` within the Host, and/or by using `<Host-IP>:9092` from outside of the Host.  
+
+The messages will be available in your `~/test-data/wilma-conf/messages` folder.
+
 ## Creating you own Docker image
 The `Dockerfile` and the start scripts can be found at `config/docker` folder in source repository. So for example, you can recreate the Wilma image by using the following commands:
 ```
