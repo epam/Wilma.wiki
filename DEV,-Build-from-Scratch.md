@@ -151,3 +151,33 @@ There are some example plugins developed, and freely available for use and inves
 ./gradlew -b wilma-extras/replicator/build.gradle clean build
 ./gradlew -b wilma-extras/bulkhead/build.gradle clean build
 ```
+
+### Optional Build Step: Deploy to Test Environment and run Automated Functional Tests
+Note that the script contents below are highly depending on the available test environment. 
+
+The following Jenkins job is used to deploy Wilma to Test Environment:
+```
+BUILD_ID=dontKillMe
+
+#copy scripts
+rm -f /opt/wilma/bin/*.sh
+cp /var/lib/jenkins/jobs/wilma-continuous/workspace/config/environment/*.sh /opt/wilma/bin
+chmod 755 /opt/wilma/bin/*.sh
+
+#execute scripts
+/opt/wilma/bin/stop-wilma-environment.sh
+sleep 3s
+/opt/wilma/bin/deploy-wilma-environment.sh
+/opt/wilma/bin/start-wilma-environment.sh
+```
+In addition, the following Jenkins job is used to run the Automated Functional Tests:
+```
+chmod 755 ./gradlew
+
+#create a DEV version of the wilma-service-api first
+./gradlew -b wilma-service-api/build.gradle clean build createPom uploadArchives -PlocalRepository=file:///opt/wilma/repo/
+
+#run functional test
+./gradlew -b wilma-functionaltest/build.gradle clean run -PlocalRepository=file:///opt/wilma/repo/ -Pwilmahost=localhost -PbuildTag=$BUILD_NUMBER
+
+```
