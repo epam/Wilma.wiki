@@ -3,9 +3,11 @@ In case you have a brand new snapshot from the product, and you would like to re
 
 **NOTE: THIS DESCRIPTION IS VALID FOR WILMA 1.1 and above only**
 
-**NOTE2:** You may investigate [Travis CI configuration file (.travis.yml)](https://github.com/epam/Wilma/blob/master/.travis.yml) too, to get information on how to build Wilma (and its extensions) in a CI environment. You may see latest build log at  Travis CI [here](https://travis-ci.org/epam/Wilma). Meanwhile Travis CI is not yet the official build environment of the tool, provides useful information to you in case you would like to build Wilma.
+**NOTE2: when you see "1.1" somewhere, then always replace it with the version you actually use**
 
-**NOTE3:** You may investigate README.txt file in config/testenvironment folder of the repository to get info on how we actually build and test the official version of Wilma.
+**NOTE3:** You may investigate [Travis CI configuration file (.travis.yml)](https://github.com/epam/Wilma/blob/master/.travis.yml) too, to get information on how to build Wilma (and its extensions) in a CI environment. You may see latest build log at  Travis CI [here](https://travis-ci.org/epam/Wilma). Meanwhile Travis CI is not yet the official build environment of the tool, provides useful information to you in case you would like to build Wilma.
+
+**NOTE4:** You may investigate README.txt file in config/testenvironment folder of the repository to get info on how we actually build and test the official version of Wilma.
 
 ### Optional Build Step: prepare IDEs
 Execute `gradlew cleanIdea idea` or `gradlew cleanEclipse eclipse` targets to generate IDE (IntelliJ or Eclipse) specific files.
