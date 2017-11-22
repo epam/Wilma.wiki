@@ -154,6 +154,7 @@ There are some example plugins developed, and freely available for use and inves
 ./gradlew -b wilma-extras/bulkhead/build.gradle clean build
 ./gradlew -b wilma-extras/random.error.generator/build.gradle clean build
 ./gradlew -b wilma-extras/circuit.breaker/build.gradle clean build
+./gradlew -b wilma-extras/reverse.proxy/build.gradle clean build
 ```
 
 ### Optional Build Step: Deploy to Test Environment and run Automated Functional Tests
