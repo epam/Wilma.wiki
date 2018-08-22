@@ -124,6 +124,8 @@ Also, you may create you own setup based on the offered images.
 
 ## Further information for the Maintainers
 Here some further information is stored for those who maintain the docker images of Wilma.
+
+Note: Before building the docker image, always ensure that "start_wilma.sh" and "start_wilma_and_message_search.sh" has proper Unix format. In case you edit those files in Windows, the file format might be bad, so ensure their Unix format. Example on how to ensure it on Windows: With Notepad++, correct the specific file using the option - Edit -> EOL conversion -> Unix/OSX format.
 ```
 # build docker images
 docker build -t epam/wilma -f Dockerfile-Wilma .
