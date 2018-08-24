@@ -1,9 +1,9 @@
 ## Software Requirements
 
-* Java JDK 7 ([http://www.oracle.com/technetwork/java/javase/downloads/index.html](http://www.oracle.com/technetwork/java/javase/downloads/index.html))
-* IntelliJ IDEA Community Edition or Eclipse (Juno version) (which one is preferred)
-* Gradle Integration for IntelliJ/Eclipse
-* Checkstyle IntelliJ/Eclipse plugin
+* Java JDK 8 ([http://www.oracle.com/technetwork/java/javase/downloads/index.html](http://www.oracle.com/technetwork/java/javase/downloads/index.html))
+* IntelliJ IDEA Community Edition
+* Gradle Integration for IntelliJ
+* Checkstyle IntelliJ plugin
 * Git
 
 ## Getting Source
