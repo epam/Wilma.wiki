@@ -198,17 +198,18 @@ The given query is validated syntactically when the stub configuration is parsed
 </condition>
 ```
 ## JSON based checkers
-There are 2 different built-in condition checkers for the easiest usage, when json files arrive as the request body.  **All of them must be configured with exactly two parameter!**
+There are 3 different built-in condition checkers for the easiest usage, when json files arrive as the request body.  
+
 ### JsonPath Checker
-The `JsonPathChecker.class` runs the given JSONPath query and check whether the expected value is equal to the result if it is the checker will catch the request.
+The `JsonPathChecker.class` runs the given JSONPath query and check whether the expected value is equal to the result if it is the checker will catch the request. Both parameters are mandatory.
 ```
 <condition class="JsonPathChecker">
     <param name="jsonPath" value="$.any_request[0].node_id"/>
     <param name="expected" value="94375490"/>
  </condition>
 ```
-#### JsonPath RegEx Checker
-The `JsonPathRegExChecker.class` runs the given JSONPath query and check whether the expected regexp matches to the result.
+### JsonPath RegEx Checker
+The `JsonPathRegExChecker.class` runs the given JSONPath query and check whether the expected regexp matches to the result. Both parameters are mandatory.
 ```
 <condition class="JsonPathRegExChecker">
     <param name="jsonPath" value="$.any_request[0].message"/>
@@ -216,6 +217,37 @@ The `JsonPathRegExChecker.class` runs the given JSONPath query and check whether
  </condition>
 ```
 See more about the used library here: [https://code.google.com/p/json-path/](https://code.google.com/p/json-path/).
+
+### Json Schema Checker
+The `JsonSchemaChecker.class` checks if the request body fits to a specific Json Schema. You may specify the Schema in the first parameter, meanwhile if you set the second parameter as false, then the Schema will be cached (static through Wilma app lifecycle), meanwhile if it is missing or true, then Wilma will load the schema every time the checker is called. 
+```
+<condition class="JsonSchemaChecker">
+    <param name="schema" value="requestSchema.json"/>
+    <param name="isSchemaVolatile" value="false"/>
+ </condition>
+```
+The schema file must be uploaded to templates folder of Wilma before loading the stub configuration.
+
+In usual use case, when the condition is true, then everything is fine; when the condition is false then the request was wrong and an error (stub) response need to be generated. To reflect this approach, the behavior of the condition checker need to be negated. Se example stub configuration part:
+```
+    <dialog-descriptor comment="this dialog descriptior will generade stub response if the request does not fit to the given schema" name="bad schema responder" usage="always">
+        <condition-descriptor>
+            <not>
+                <condition class="JsonSchemaChecker">
+                    <param name="schema" value="jsonTestSchema.json"/>
+                    <param name="isSchemaVolatile" value="false"/>
+                </condition>
+            </not>
+        </condition-descriptor>
+        <response-descriptor code="200" delay="0" mimetype="application/json" template="templateBadFile"/>
+    </dialog-descriptor>
+    <template-descriptor name="template-descriptor_1">
+        <template name="templateBadFile" resource="responseWithBadSchema.json" type="jsonfile"/>
+    </template-descriptor>
+```
+Json schema version is supported up to version [draft-06](http://json-schema.org/draft-06/schema#).
+Pls note that this condition cheker class is available in development release only.
+
 ## Session Related Checkers
 #### SessionIdChecker
 The `SessionIdChecker` class checks if the request contains a header with the given _name_. The _value_ part of the parameter isn't used.
