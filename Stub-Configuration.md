@@ -61,9 +61,9 @@ When has no value (NULL) -> goes to next DialogDescriptor, or if no such left ->
 ```
 
 where 
-**<boolean-condition/>** can be: **<and>**[conditions]**</and>**, **<or>**[conditions]**</or>**, **<not>**[single condition]**</not>**: logical OR or AND between its sub-element values or negate the result. Sub-elements can be boolean-condition(s) and/or conditions and/or condition-set-invokers.
+``<boolean-condition/>`` can be: ``<and>[conditions]</and>``, ``<or>[conditions]</or>``, ``<not>[single condition]</not>``: logical OR or AND between its sub-element values or negate the result. Sub-elements can be boolean-condition(s) and/or conditions and/or condition-set-invokers.
 
-**<condition-set-invoker** name="nameofthespecificconditionset"/> just evaluates the given condition-set.
+``<condition-set-invoker name="nameofthespecificconditionset"/>`` just evaluates the given condition-set.
  
 Pls note, that by referring to itself, an endless loop can be configured -> this is checked and forbidden by Wilma 
 
