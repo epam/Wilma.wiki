@@ -1,5 +1,17 @@
 This page describes the issues Wilma Users faced with, together with the solution of the specific issue. (Reverse order, newest things are on the top.)
 
+#### Docker image started, Wilma still seems unavailable
+After Wilma image is started, it is not possible to reach its UI.
+When the instance is restarted by using this command:
+```
+docker run --publish 1234 --publish 9092 -p 1234:1234 -p 9092:9092 -t epam/wilma
+```
+docker said: 
+```
+docker: Error response from daemon: driver failed programming external connectivity... ... Bind for 0.0.0.0:9092: unexpected error Permission denied.
+```
+The issue was that an other program used one of the ports of Wilma. So in case of similar issue, pls check and ensure that no application/program uses the ports: 9092, 1234 - and any other port that is used by Wilma (see its configuration file). In case you cannot free up the ports, you must re-configure Wilma to use free ports.
+
 #### Cannot connect to kickbox.io, unable to find certification path to requested target
 In a SUT->Wilma->kickbox.io configuration, connection from SUT was failed with: 
 ```
