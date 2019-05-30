@@ -56,28 +56,28 @@ The following example code shows how to connect to a running Wilma instance, and
 ```
 
 ## Available API calls right now
-###Runtime configuration
-####Message Logging configuration
+### Runtime configuration
+#### Message Logging configuration
 | HTTP API call   | HTTP method |  **Wilma-service-api call** |
 |----------|:-------------:|------:|
 | &lt;Wilma-UI-URL&gt;/config/public/logging/status |  GET | **MessageLoggingControlStatus getMessageLoggingStatus()** |
 | &lt;Wilma-UI-URL&gt;/config/admin/logging/on | GET | **boolean setMessageLoggingStatus(MessageLoggingControl.ON)** |
 | &lt;Wilma-UI-URL&gt;/config/admin/logging/off | GET | **boolean setMessageLoggingStatus(MessageLoggingControl.OFF)** |
 
-####Operation configuration
+#### Operation configuration
 | HTTP API call   | HTTP method |  **Wilma-service-api call** |
 |----------|:-------------:|------:|
 | &lt;Wilma-UI-URL&gt;/config/public/switch/status | GET | **OperationMode getOperationMode()** |
 | &lt;Wilma-UI-URL&gt;/config/admin/switch/[MODE]<br/>(where MODE can be wilma, stub and proxy) | GET | **setOperationMode(OperationMode.WILMA)**<br/>**boolean setOperationMode(OperationMode.STUB)**<br/>**boolean setOperationMode(OperationMode.PROXY)** |
 
-####Localhost blocking configuration
+#### Localhost blocking configuration
 | HTTP API call   | HTTP method |  **Wilma-service-api call** |
 |----------|:-------------:|------:|
 | &lt;Wilma-UI-URL&gt;/config/public/localhost/status | GET | **LocalhostControlStatus getLocalhostBlockingStatus()** |
 | &lt;Wilma-UI-URL&gt;/config/admin/localhost/on | GET | **boolean setLocalhostBlockingStatus(LocalhostControl.ON)** |
 | &lt;Wilma-UI-URL&gt;/config/admin/localhost/off | GET	| **boolean setLocalhostBlockingStatus(LocalhostControl.OFF)** |
 
-####Handle stub configuration
+#### Handle stub configuration
 | HTTP API call   | HTTP method |  **Wilma-service-api call** |
 |----------|:-------------:|------:|
 | &lt;Wilma-UI-URL&gt;/config/public/stubdescriptor | GET | **JSONObject getStubConfigInformation()** |
@@ -86,12 +86,12 @@ The following example code shows how to connect to a running Wilma instance, and
 | &lt;Wilma-UI-URL&gt;/config/admin/stub/drop?groupname= | GET | **boolean dropStubConfig(groupName)** |
 | &lt;Wilma-UI-URL&gt;/config/admin/stub/save | GET | **boolean persistActualStubConfig()** |
 
-####Providing application information
+#### Providing application information
 | HTTP API call   | HTTP method |  **Wilma-service-api call** |
 |----------|:-------------:|------:|
 | &lt;Wilma-UI-URL&gt;/config/public/actualload | GET | **JSONObject getActualLoadInformation()** |
 
-####Resource uploading
+#### Resource uploading
 | HTTP API call   | HTTP method |  **Wilma-service-api call** |
 |----------|:-------------:|------:|
 | &lt;Wilma-UI-URL&gt;/config/admin/stub/conditionchecker?fileName= | POST | **boolean uploadConditionChecker(filename)** |
@@ -99,17 +99,17 @@ The following example code shows how to connect to a running Wilma instance, and
 | &lt;Wilma-UI-URL&gt;/config/admin/stub/templateformatter?fileName= | POST | **boolean uploadTemplateFormatter(filename)** |
 | &lt;Wilma-UI-URL&gt;/config/admin/stub/stubconfig?fileName= | POST | **boolean uploadStubConfiguration(filename)** |
 
-####Version information
+#### Version information
 | HTTP API call   | HTTP method |  **Wilma-service-api call** |
 |----------|:-------------:|------:|
 | &lt;Wilma-UI-URL&gt;/config/public/version | GET | **String getVersionInformation()** |
 
-####Shut down application
+#### Shut down application
 | HTTP API call   | HTTP method |  **Wilma-service-api call** |
 |----------|:-------------:|------:|
 | &lt;Wilma-UI-URL&gt;/config/admin/shutdown | GET/POST | **boolean shutdownApplication()** |
 
-####Planned calls, not-yet available
+#### Planned calls, not-yet available
 | HTTP API call   | HTTP method |  **Wilma-service-api call** |
 |----------|:-------------:|------:|
 | | GET | **dropAllStubConfig()** |
