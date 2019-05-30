@@ -9,7 +9,8 @@ dependencies {
 }
 ```
 
-The *available versions* are accessible [here](https://jcenter.bintray.com/com/epam/wilma/wilma-service-api/).
+The *available versions* are accessible [here](https://jcenter.bintray.com/com/epam/wilma/wilma-service-api/). 
+Please do not use V2.x versions yet, since those ones are prepared for the next version of Wilma, that is not-yet released, and therefore works only with a not-yet released Wilma version that need to be compiled directly from source.
 
 ####Using from Source
 First of all, you need to build wilma-service-api from its source. Please note, that in the sample below, a local repo is used.
