@@ -1,26 +1,26 @@
 # Building the project from scratch
 In case you have a brand new snapshot from the product, and you would like to recreate the product from scratch, the following steps should be done. Use latest JDK 8 during the compilation.
 
-**WARNING! In case you are an end user, and not a Wilma developer, most probably you don't need to build the product at all, simply use the releases. If you have any problem, just open an Issue in github.**
+**WARNING! In case you are an end user, and not a Wilma developer, most probably you don't need to build the product at all, simply use its [released versions](https://github.com/epam/Wilma/releases). If you have any problem, just open an Issue in github.**
 
 **NOTE: THIS DESCRIPTION IS VALID FOR WILMA 1.1 and above only**
 
-**NOTE2:** You may investigate [Travis CI configuration file (.travis.yml)](https://github.com/epam/Wilma/blob/master/.travis.yml) too, to get information on how to build Wilma (and its extensions) in a CI environment. You may see latest build log at  Travis CI [here](https://travis-ci.org/epam/Wilma). Meanwhile Travis CI is not yet the official build environment of the tool, provides useful information to you in case you would like to build Wilma.
+**NOTE2:** You may investigate [Travis CI configuration file](https://github.com/epam/Wilma/blob/master/.travis.yml) too, to get information on how to build Wilma (and its extensions) in a CI environment. You may see latest build log at  Travis CI [here](https://travis-ci.org/epam/Wilma). Meanwhile Travis CI is not yet the official build environment of the tool, provides useful information to you in case you would like to build Wilma.
 
-**NOTE3:** You may investigate README.txt file in config/testenvironment folder of the repository to get info on how we actually build and test the official version of Wilma.
+**NOTE3:** You may investigate README.txt file in [config/environment](https://github.com/epam/Wilma/blob/master/config/environment) folder of the repository to get info on how we actually build and test the official version of Wilma.
 
 ### Optional Build Step: prepare IDEs
 Execute `gradlew cleanIdea idea` or `gradlew cleanEclipse eclipse` targets to generate IDE (IntelliJ or Eclipse) specific files.
  
 ### Optional Build Step: Using Build Number
-By default all module will get build number = `DEV`, like `wilma-1.5.DEV.jar`. In case you would like to distinguish between your builds, just add `buildNumber` parameter to the build command. Example parameter usage for Jenkins jobs:
+By default all module will get build number = `DEV`, like `wilma-2.0.DEV.jar`. In case you would like to distinguish between your builds, just add `buildNumber` parameter to the build command. Example parameter usage for Jenkins jobs:
 ```
 -PbuildNumber=${BUILD_NUMBER}
 ```
 
 ### Using local repository
-Some of the modules (*browsermob-proxy-for-Wilma*, *wilma-service-api* and *wilma-autotest*) use local Maven repository to store the built module. By default the build scripts are prepared to use `C:/tmp/myRepo` folder and **Windows** machine.
-If you work under Linux, or would like to use another folder for the local Maven repository, 
+Some of the modules (*browsermob-proxy-for-Wilma*, *wilma-service-api* and *wilma-autotest*) use local Maven repository to store the built module(s). By default the build scripts are prepared to use `C:/tmp/myRepo` folder and **Windows** machine.
+If you work under Linux, or you would like to use another folder for the local Maven repository, 
 you need to add `localRepository` parameter to the build command. Example parameter usage on Linux, and use `/opt/wilma/repo` folder as your local Maven repository:
 ```
 -PlocalRepository=file:///opt/wilma/repo/
@@ -33,9 +33,9 @@ In case you insist on rebuilding Wilma fully, including this module, or somethin
 ```
 If everything goes well, you should find the just compiled `browsermob-proxy` module installed in your local Maven repo at C:/tmp/myRepo folder (or in the local repository you specified with the -PlocalRepository parameter).
 
-Before moving to the next step, you need to modify `wilma-application/modules/wilma-browsermob-integration/build.gradle` file, and use the same version you built instead of the official version (quote from that file, the version should be set to 2.0-beta-8-wilma-1.5.DEV). 
+In case you build this locally, before moving to the next step, you need to modify `wilma-application/modules/wilma-browsermob-integration/build.gradle` file, and use the same version you built instead of the official version (quote from that file, the version should be set to 2.0-beta-8-wilma-2.0.DEV). 
 ```
-  compile ('com.epam.wilma:browsermob-proxy:2.0-beta-8-wilma-1.5.161'){
+  compile ('com.epam.wilma:browsermob-proxy:2.0-beta-8-wilma-1.6.177'){
 ```
 
 ### Building Wilma
@@ -49,15 +49,15 @@ After a successful build, you will find
 
 You may extract the zips to somewhere, and start it as it is extracted there, by executing the following command:
 
-**Wilma Message Search Application:**
+**(Optional:) Wilma Message Search Application:**
 ```
-(patch to java in JDK not in JRE!) java -jar wilma-message-search-1.5.DEV.jar message.search.conf.properties 
+(patch to java in JDK not in JRE!) java -jar wilma-message-search-2.0.DEV.jar message.search.conf.properties 
 ```
 Access to its UI: `http://localhost:9093/`
 
 **Wilma Application:**
 ```
-java -jar wilma-1.5.DEV.jar wilma.conf.properties 
+java -jar wilma-2.0.DEV.jar wilma.conf.properties 
 ```
 Access to its UI: `http://localhost:1234/index/`
 
