@@ -31,29 +31,32 @@ public interface TemplateGenerator {
     byte[] generateTemplate();
 }
 ```
-#### Template Formatter Interface
+#### Response Formatter Interface (in version >2.0)
+
+Note: In earlier versions of Wilma, the "Template Formatter" interface has been used for the same purpose.
 ```
-package com.epam.wilma.domain.stubconfig.dialog.response.template;
+package com.epam.wilma.domain.stubconfig.dialog.response;
 
 import com.epam.wilma.domain.http.WilmaHttpRequest;
 import com.epam.wilma.domain.stubconfig.parameter.ParameterList;
-import com.epam.wilma.domain.stubconfig.sequence.WilmaSequence;
+import javax.servlet.http.HttpServletResponse;
 
 /**
- * Interface for stub template's formatter mechanism. All of the template formatters need to implement this interface.
+ * Interface for stub response's formatter mechanism. All of the response formatters need to implement this interface.
  */
-public interface TemplateFormatter {
+public interface ResponseFormatter {
 
     /**
-     * Formats a template with the given parameters.
-     * @param wilmaRequest is a specific object, which contains the request headers and the uncompressed request body.
-     * @param templateResource is the specified template which will be modified by the formatter
-     * @param params is the necessary parameters of the template formatter class
-     * @param sequence is that object which contains the history of the actual request - null if message belongs to no sequence
+     * Formats a response with the given parameters.
+     * @param wilmaRequest     is a specific object, which contains the request headers and the uncompressed request body.
+     * @param resp             is the HttpServletResponse itself, offering the possibility of setting response attributes directly
+     * @param responseResource is the specified response which will be modified by the formatter
+     * @param params           is the necessary parameters of the response formatter class
+     * @return with the formatted response resource
      * @throws Exception if error occurs, it will be caught by the stub mechanism
-     * @return with the formatted template resource
      */
-    byte[] formatTemplate(WilmaHttpRequest wilmaRequest, byte[] templateResource, final ParameterList params, final WilmaSequence sequence) throws Exception;
+    byte[] formatResponse(WilmaHttpRequest wilmaRequest, final HttpServletResponse resp,
+                          byte[] responseResource, final ParameterList params) throws Exception;
 }
 ```
 #### Request Interceptor Interface
