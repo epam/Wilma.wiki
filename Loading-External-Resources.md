@@ -1,7 +1,7 @@
-## External class types those can be uploaded to Wilma
+## External Classes those can be loaded/used by Wilma - requires to implement specific [interfaces](https://github.com/epam/Wilma/wiki/DEV,-Interfaces)
 *   ConditionChecker
-*   TemplateFormatter
 *   TemplateGenerator
+*   ResponseFormatter
 *   Request/ResponseInterceptor
 
 These classes can be uploaded from:
@@ -10,15 +10,15 @@ These classes can be uploaded from:
 *   sending a GET or POST request to one of the following with the class, based on the **class type**:
 
     *   `http://wilmahost:wilmaport/admin/stub/conditionchecker`
-    *   `http://wilmahost:wilmaport/admin/stub/templateformatter`
+    *   `http://wilmahost:wilmaport/admin/stub/responseformatter`
     *   `http://wilmahost:wilmaport/admin/stub/template`
     *   `http://wilmahost:wilmaport/admin/stub/interceptor`
 
-External classes can also be placed into three categories which define how they can be used:
+External classes can also be loaded by using three different methods:
 
 ## 1) Classes without package
 
-You can place these in the appropriate Wilma config folder and they will be used after startup or just upload them at runtime.
+You can place precompiled class files - those do not have package information - in the appropriate Wilma config folder and they will be used after startup or just upload them at runtime.
 
 **Identifier** inside a _StubConfig_: (simple) class name as the value of the appropriate attribute.
 
@@ -30,12 +30,12 @@ You have to either create its folder structure based upon its package in the Wil
 
 This has to be done only once, on subsequent runs Wilma should find the class.
 
-**Identifier** inside a _StubConfig_: simple class name or fully qualified class name. When using the simple class name it's important to ensure that it uniquely identifies the class.
+**Identifier** inside a _StubConfig_: simple class name or fully qualified class name. When using the simple class name it's important to ensure that it identifies the class uniquely.
 
 Using the same **identifier** in multiple places will result in using the same instance of the class.
 
 ## 3) Classes in jar
-You can place these in the appropriate Wilma jar config folder and they will be used after startup or just upload them at runtime.
+You can place these in the appropriate Wilma jar config folder and they will be used after startup or just upload the jar file at runtime.
 
 **Identifier** inside a _StubConfig_: fully qualified class name or a prefix of their package name.
 
@@ -59,7 +59,10 @@ Requesting the external classes and jars that are currently in Wilma, in JSON fo
 where [specific-type] is:
 
 *   condition-checker
-*   template-formatter
+*   response-formatter
 *   template
 *   interceptor
 *   jar
+
+## Changes from version 1.x to 2.x
+The `TemplateFormatter` that is used before version 2.x has been replaced by `ResponseFormatter` in version 2.0.
