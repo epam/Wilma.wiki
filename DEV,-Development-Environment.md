@@ -1,9 +1,7 @@
 ## Software Requirements
 
 * Java JDK 8 ([http://www.oracle.com/technetwork/java/javase/downloads/index.html](http://www.oracle.com/technetwork/java/javase/downloads/index.html))
-* IntelliJ IDEA Community Edition
-* Gradle Integration for IntelliJ
-* Checkstyle IntelliJ plugin
+* IntelliJ IDEA Community Edition (or similar IDE for Java programming)
 * Git
 
 ## Getting Source
@@ -19,17 +17,21 @@ Please see [this Wiki page](https://github.com/epam/Wilma/wiki/DEV,-Build-from-S
 ## Running the applications
 To run **Wilma**, execute the following command:
 ```
-java -jar wilma-1.1.x-jar wilma.conf.properties
+java -jar wilma-2.0.x.jar wilma.conf.properties
 ```
+Note: replace 'x' with the ID you find in the jar file name.
 
 This will use the default property file. 
 
 Optional: To run **Wilma Message Search**, execute the following command: 
 ```
-java -jar wilma-message-search-1.1.x.jar message.search.conf.properties
+java -jar wilma-message-search-2.0.x.jar message.search.conf.properties
 ```
-Note: Use java JDK (with JRE it won't work).
-Note2: In case you use Wilma Message Search Application, you must start this before any other Wilma instance that provide messages for the search.
+Note: replace 'x' with the ID you find in the jar file name.
+
+Note2: Use java JDK (with JRE it won't work).
+
+Note3: In case you use Wilma Message Search Application, you must start this before any other Wilma instance that provide messages for the search.
 
 ## Running/debugging the project
 Use standard Gradle Run/Debug capabilities of your IDE.
@@ -58,7 +60,7 @@ chmod 755 ./gradlew
 ./gradlew -b wilma-test/wilma-test-server/build.gradle clean build -PbuildNumber=${BUILD_NUMBER} -x checkstyleMain -x checkstyleTest
 ```
 
-- The following command is used to build Browsermob-proxy module for Wilma:
+- The following command is used to build browsermob-proxy module for Wilma:
 ```
 chmod 755 gradlew
 ./gradlew -b browsermob-proxy/build.gradle clean build createPom uploadArchives -PlocalRepository=file:///opt/wilma/repo/ -PbuildNumber=${BUILD_NUMBER} -x checkstyleMain -x checkstyleTest
@@ -77,4 +79,4 @@ chmod 755 ./gradlew
 
 - Deploy to Continuous Test Environment
 
-See more information on how the compiled WIlma components are deployed and started on the test environment [here](https://github.com/epam/Wilma/tree/master/config/environment).
+See more information on how the compiled Wilma components are deployed and started on the test environment [here](https://github.com/epam/Wilma/tree/master/config/environment).
