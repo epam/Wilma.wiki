@@ -113,13 +113,44 @@ Its definition is the following:
       ]
     }
 ```
-from where conditionDefinition is:
+from where 
+* `conditionDefinition` represents a single condition that should be evaluated, and its result is a boolean value.
+* `conditionSetInvokerDefinition` represents a set of conditions, and
+* `booleanConditionDefuinition` represents a ....
+and a conditionDescriptor must contain exactly one of the objects above.
+
+***
+Object: **condition**
+This object describes a single condition that should be evaluated, its result is a boolean value.
+
+In real life it looks like:
 ```
-
+"condition": {
+            "class": ...,
+            "negate": ...,
+            "parameters": [
+              {
+                "name": ...,
+                "value": ...
+              }
+            ]
+          }
 ```
+Where
+* `"class"` is the used class that describes the type of the check. See details below and [Built-in condition checker classes](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Condition-Checkers) page to get further information about built-in condition checkers usage.
+* `"negate"`=false|true    - optional, if it is true then negates the final result of the condition, default=false
+* `"parameters"` array is optional and should contain as many `"name"` / `"value"` pairs as expected by the specified class. The value of these objects are always strings. 
 
+Notes on `"class"` object:
+If the class is not a built-in one, then the class should be loaded dynamically and its checker method should be called. 
 
-``<boolean-condition/>`` can be: ``<and>[conditions]</and>``, ``<or>[conditions]</or>``, ``<not>[single condition]</not>``: logical OR or AND between its sub-element values or negate the result. Sub-elements can be boolean-condition(s) and/or conditions and/or condition-set-invokers.
+**Used interface**: `boolean conditionEvaluator(RequestMessage, negate, parameters[])`
+In case a custom class is in use, it is loaded at the evaluation of the configuration JSON itself, not later. 
+
+***
+Object: **booleanCondition**
+
+``booleanCondition`` can be: ``<and>[conditions]</and>``, ``<or>[conditions]</or>``, ``<not>[single condition]</not>``: logical OR or AND between its sub-element values or negate the result. Sub-elements can be boolean-condition(s) and/or conditions and/or condition-set-invokers.
 
 ``<condition-set-invoker name="nameofthespecificconditionset"/>`` just evaluates the given condition-set.
  
@@ -127,31 +158,6 @@ Pls note, that by referring to itself, an endless loop can be configured -> this
 
 condition descriptor contains either 1 boolean-condition, or 1 condition, or 1 condition-set-invoker
 
-***
-Element: **condition**
-This element describes a single condition that should be evaluated, its result is a boolean value.
-```
-<condition
-     class=xxxCheckerClass
-     negate=false|true    - optional, negates the final result of the condition, default=false
-     >
-          0..N: <param name="xxxx" value="yyy" /> 
-</condition>
-```
-
-class is the type of the check. See details at Built-in condition checker classes.
-
-If the class is not a built-in one, then the class should be loaded dynamically and its checker method should be called. 
-
-**Used interface**: `boolean conditionEvaluator(RequestMessage, negate, param[])`
-
-**See [Built-in condition checker classes](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Condition-Checkers) page to get further information about built-in condition checkers usage.**
-
-Note: used external classes are loaded at evaluation of the configuration, not later. 
-
-Method defines how the condition is checked. Checking the message type, checking element existence, its value, etc etc (or the evaluator class itself).
-
-**param** element is optional and should be as many as expected by the class/method pair. The value of "Name" and "Value" attributes should be Strings, no further restriction is allowed. 
 
 ***
 Element: **response-descriptor**
