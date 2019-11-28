@@ -1,3 +1,9 @@
+### WARNING
+When Wilma is upgraded to version 2.x, a major change has happened in its configuration. The XML based configuration has been replaced with JSON based configuration.*
+
+Information about the new configuration approach is available [here](https://github.com/epam/Wilma/wiki/Stub-Configuration).
+
+### Introduction to Stub Configuration
 The most important part of the Stub part is its configuration. When the approach is designed some key points were considered:
 - It must be usable for any kind of SW development project that needs a stub solution. Therefore it must be independent from the projects.
 - It must be flexible enough to be extended by testers/developers if project specific things should be added.
