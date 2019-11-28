@@ -108,7 +108,7 @@ Its definition is the following:
           "$ref": "#/definitions/conditionSetInvokerDefinition"
         },
         {
-          "$ref": "#/definitions/booleanConditionDefinition"
+          "$ref": "#/definitions/logicalConditionDefinition"
         }
       ]
     }
@@ -116,7 +116,7 @@ Its definition is the following:
 from where 
 * `conditionDefinition` represents a single condition that should be evaluated, and its result is a boolean value.
 * `conditionSetInvokerDefinition` represents a set of conditions, and
-* `booleanConditionDefinition` represents a logical association of the condition(s)
+* `logicalConditionDefinition` represents a logical association of the condition(s)
 and a conditionDescriptor must contain exactly one of the objects above.
 
 ***
@@ -148,12 +148,12 @@ If the class is not a built-in one, then the class should be loaded dynamically 
 In case a custom class is in use, it is loaded at the evaluation of the configuration JSON itself, not later. 
 
 ***
-Object: **booleanCondition**
+Object: **logicalCondition**
 
-``booleanCondition`` can be: ``"and": [object]``, ``"or": [object]``, ``"not": object``: logical OR or AND between its object values or negate the object value. An object(s) can be can be booleanCondition(s) and/or condition(s) and/or conditionSetInvoker(s).
+``logicalCondition`` can be: ``"and": [object]``, ``"or": [object]``, ``"not": object``: logical OR or AND between its object values or NOT (negate) the object value. An object(s) can be can be logicalCondition(s) and/or condition(s) and/or conditionSetInvoker(s).
 
 ***
-Object: **conditionSetInvokers**
+Object: **conditionSetInvoker**
 ``"conditionSetInvoker": ...`` just evaluates the given conditionSet.
  
 Please note, that by referring to itself, an endless loop can be configured -> this is checked and forbidden by Wilma 
