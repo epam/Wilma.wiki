@@ -1,4 +1,4 @@
-### WARNING - THIS PAGE IS UNDER CONSTRUCTION IN ORDER TO PREPARE A NEW RELEASE
+### WARNING - THIS PAGE IS UNDER CONSTRUCTION IN ORDER TO PREPARE A NEW RELEASE OF WILMA (v2.x)
 When Wilma is upgraded to version 2.x, a major change has happened in its configuration. The XML based configuration has been replaced with JSON based configuration. In case you use the old (version <2.x) Wilma version, please use [this reference page](https://github.com/epam/Wilma/wiki/Stub-Configuration,-XML-based).
 
 ### Introduction to JSON Based Stub Configuration
@@ -8,63 +8,117 @@ The most important part of the Stub part is its configuration. When the approach
 - It must be easy to implement and use
 - It must be easy to change the configuration on the fly (during run-time), even for temporary configs.
 
-A JSON based approach was selected, see details below.
+A JSON based approach was selected, the (JSON schema file is available here)[https://github.com/epam/Wilma/blob/master/wilma-application/modules/wilma-stub-configuration-parser/src/main/resources/StubConfig.json].
  
 ***
-Main elements: **wilma-stub, dialog-descriptor and template-descriptor**
+Main objects: **wilmaStubConfiguration, dialogDescriptors and templates**
 ```
-<wilma-stub>
-   1..N* <dialog-descriptor name="UNIQUE_NAME_OF_THE_DIALOG_DESCRIPTOR"  usage="always"|"timeout"|"hitcount"|"disabled" validityvalue="N" comment="whatevertext">
-                 1: <condition-descriptor .... />
-                 1: <response-descriptor ..../>
-         </dialog-descriptor>
-   1..N* <template-descriptor name="UNIQUE_NAME_OF_THE_TEMPLATE_DESCRIPTOR" >
-                 0..N*: <template-formatter-set /> 
-                 1..N*: <template ... />
-         </template-descriptor>
-   0..N* <condition-templates name="UNIQUE_NAME_OF_THE_CONDITION_TEMPLATES">
-                 1..N*: <condition-set ..../>  
-         </condition-templates>
-</wilma-stub>
+{
+  "wilmaStubConfiguration": {
+    "dialogDescriptors": [
+      {
+        "groupName": ...,
+        "usage": ...,
+        "comment": ....,
+        "conditionDescriptor": ...,
+        "responseDescriptor": ...
+      }
+    ],
+    "templates": [
+      {
+        "name": ...,
+        "type": ...,
+        "resource": ...
+      }
+    ]
+  }
+}
 ```
 
 ***
-Element: **dialog-descriptor**
-The stub configuration contains several **dialog-descriptors** that describes a request-response pair - with what response the stub should answer in case of a specific request. 
+Object: **dialogDescriptors**
 
-Its **name** should be meaningful and unique.
+The stub configuration contains an array of **dialogDescriptors** that describes one or more request-response pair(s) - with what response the stub should answer in case of a specific request. 
+
+Its **groupName** is mandatory, should be meaningful and unique.
+Definition:
+```
+ "groupName": {
+          "description": "The name of the Stub Configuration, if it is missing, the name will be considered as: 'Default'",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "default": "Default"
+        }
+```
  
 **usage** is optional, default value: always, 
-   - _always_ means this dialog descriptor is valid when Wilma is running. 
-   - _timeout_ means that when this node appears, after a timeout (specified in minutes in **validityvalue**), the node will be disabled 
-   - _hitcount_ means that after this descriptor is applied N times (defined in **validityvalue**), the node will be disabled
-   - _disabled_ means that the dialog descriptor is not in use
+   - "always" means this dialog descriptor is valid when Wilma is running. 
+   - "timeout" means that when the specific dialogDescriptor object appears, after a timeout (specified in minutes in **validityValue**), the dialogDescriptor will be disabled 
+   - "hitCount" means that after this dialogDescriptor has been applied for N times (defined in **validityValue**), the dialogDescriptor will be disabled
+   - "disabled" means that this dialogDescriptor is not in use
 
-**comment** attribute is optional, may be used to describe the purpose of the dialog descriptor (like: "This req-resp pair is to test bad response from X service, when xxx attribute is missing, however should not.")  
+Definition:
+```
+"usage": {
+            "type": "string",
+            "enum": [
+              "always",
+              "timeout",
+              "hitCount",
+              "disabled"
+            ],
+            "default": "always"
+}
+```
+The **comment** object is optional, may be used to describe the purpose of the dialogDescriptor (like: "This req-resp pair is to test bad response from X service, when xxx attribute is missing, however should not.")  
+Definition:
+```
+    "commentDefinition": {
+      "description": "Object that hold an optional comment text",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024
+    }
+```
 
-On-the-fly behavior: nodes can be added / removed on-the-fly by using Wilma admin pages. When a node become disabled and that node was not originally in the starting Wilma-stub, the node itself should be deleted as well from the active structure.
+On-the-fly behavior: dialogDescriptors can be added / removed on-the-fly by using Wilma admin pages. When an object become disabled and that object was not originally in the starting Wilma-stub, the object itself should be deleted as well from the active structure.
+
+The dialogDescriptor contains two more mandatory fields: a conditionDescriptor and a responseDescriptor object.
 
 *** 
-Element: **condition-descriptor**
+Object: **conditionDescriptor**
 
-This element describes a complex condition which should be evaluated by the switch engine (= part of Wilma that decides between proriing the request or generating s stub response).
+This object describes a complex condition which should be evaluated by the switch engine (= part of Wilma that decides between proxying the request or generating a stub response).
  
-method: `ResponseDescriptor evaluateCondition(DialogDescriptor, RequestMessage)`, -> evaluates the ConditionDescriptor part and returns with the ResponseDescriptor class is condition matched, or NULL in case condition failed.
+method: `ResponseDescriptor evaluateCondition(DialogDescriptor, RequestMessage)`, -> evaluates the ConditionDescriptor part and returns with the ResponseDescriptor class this condition matched, or NULL in case condition failed.
 When has value -> Stub shall be activated with the ResponseDescriptor info.
-When has no value (NULL) -> goes to next DialogDescriptor, or if no such left -> proxy mode 
+When has no value (NULL) -> goes to next DialogDescriptor, or if no such left -> proxy mode is used
+
+Its definition is the following:
 ```
-<condition-descriptor>
-    1:   <boolean-condition> 
-            1..N*: <condition ... />  |  <boolean-condition .../> |  <condition-set-invoker .../>
-         </boolean-condition>
-     |
-     1:  <condition .../>
-     |
-     1:  <condition-set-invoker name="nameofthespecificconditionset" /> 
-</condition-descriptor>
+"conditionDescriptorDefinition": {
+      "description": "Describes a complex condition which should be evaluated by the switch engine",
+      "type": "object",
+      "oneOf": [
+        {
+          "$ref": "#/definitions/conditionDefinition"
+        },
+        {
+          "$ref": "#/definitions/conditionSetInvokerDefinition"
+        },
+        {
+          "$ref": "#/definitions/booleanConditionDefinition"
+        }
+      ]
+    }
+```
+from where conditionDefinition is:
 ```
 
-where 
+```
+
+
 ``<boolean-condition/>`` can be: ``<and>[conditions]</and>``, ``<or>[conditions]</or>``, ``<not>[single condition]</not>``: logical OR or AND between its sub-element values or negate the result. Sub-elements can be boolean-condition(s) and/or conditions and/or condition-set-invokers.
 
 ``<condition-set-invoker name="nameofthespecificconditionset"/>`` just evaluates the given condition-set.
