@@ -1,5 +1,7 @@
 ### WARNING
-When Wilma is upgraded to version 2.x, a major change has happened in its configuration. The XML based configuration has been replaced with JSON based configuration.*
+**This page is valid for Wilma versions <=1.6.x**.
+
+When Wilma is upgraded to version 2.x, a major change has happened in its configuration. The XML based configuration has been replaced with JSON based configuration.
 
 Information about the new configuration approach is available [here](https://github.com/epam/Wilma/wiki/Stub-Configuration).
 
