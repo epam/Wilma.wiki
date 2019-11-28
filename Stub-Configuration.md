@@ -116,7 +116,7 @@ Its definition is the following:
 from where 
 * `conditionDefinition` represents a single condition that should be evaluated, and its result is a boolean value.
 * `conditionSetInvokerDefinition` represents a set of conditions, and
-* `booleanConditionDefuinition` represents a ....
+* `booleanConditionDefinition` represents a logical association of the condition(s)
 and a conditionDescriptor must contain exactly one of the objects above.
 
 ***
@@ -150,14 +150,13 @@ In case a custom class is in use, it is loaded at the evaluation of the configur
 ***
 Object: **booleanCondition**
 
-``booleanCondition`` can be: ``<and>[conditions]</and>``, ``<or>[conditions]</or>``, ``<not>[single condition]</not>``: logical OR or AND between its sub-element values or negate the result. Sub-elements can be boolean-condition(s) and/or conditions and/or condition-set-invokers.
+``booleanCondition`` can be: ``"and": [object]``, ``"or": [object]``, ``"not": object``: logical OR or AND between its object values or negate the object value. An object(s) can be can be booleanCondition(s) and/or condition(s) and/or conditionSetInvoker(s).
 
-``<condition-set-invoker name="nameofthespecificconditionset"/>`` just evaluates the given condition-set.
+***
+Object: **conditionSetInvokers**
+``"conditionSetInvoker": ...`` just evaluates the given conditionSet.
  
-Pls note, that by referring to itself, an endless loop can be configured -> this is checked and forbidden by Wilma 
-
-condition descriptor contains either 1 boolean-condition, or 1 condition, or 1 condition-set-invoker
-
+Please note, that by referring to itself, an endless loop can be configured -> this is checked and forbidden by Wilma 
 
 ***
 Element: **response-descriptor**
