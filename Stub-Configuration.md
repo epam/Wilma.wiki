@@ -30,7 +30,13 @@ Main objects: **wilmaStubConfiguration, dialogDescriptors and templates**
         "type": ...,
         "resource": ...
       }
-    ]
+    ],
+    "groupName": ...,
+    "active": ...,
+    "sequenceDescriptors": ...,
+    "interceptors": ...,
+    "conditionSets": ...,
+    "responseFormatterSets": ...
   }
 }
 ```
@@ -154,65 +160,75 @@ Object: **logicalCondition**
 
 ***
 Object: **conditionSetInvoker**
-``"conditionSetInvoker": ...`` just evaluates the given conditionSet.
+``"conditionSetInvoker": ...`` refers to the name of a conditionSet - and just evaluates the given conditionSet.
  
-Please note, that by referring to itself, an endless loop can be configured -> this is checked and forbidden by Wilma 
+Please note, that by referring to itself (the specific consitionSet may conatin a reference to itself), an endless loop can be configured -> this is checked and forbidden by Wilma 
 
 ***
-Element: **response-descriptor**
+Object: **responseDescriptor**
 
-This element describes what answer should be sent back, and in case a template is used, what method should be used to make it up-to-date.
+This object describes what answer should be sent back, and in case a template is used, what method should be used to make it up-to-date.
 ```
-<response-descriptor
-      delay=N                 -   optional, default value is 0, delay of the response in seconds, 0 means no delay
-      code=N                  - optional, response code, default value is 200 (here E500 and others can be specified)           
-      mimetype=text/plain|text/html|text/xml|application/xml|application/soap+xml|application/json      - describes the response content type
-      template=templeName   -  name of the template to be used for the answer
-      > 
-              0..N*: <template-formatter  class=templateFormatterClassName> 
-                               0..N: <param name="xxxx" value="yyy" /> 
-                     </template-formatter> 
-              0..N*: <template-formatter-set-invoker name=nameofthespecificformatterset />           
-/>
+        "responseDescriptor": {
+          "code": ..., 
+          "delay": ..., 
+          "mimeType": ..., 
+          "templateName": "template 1 - errorResponse",
+          "responseFormatterSet": ...
+        }
 ```
+Its **code** is optional, defines the response code. Default value is 200 (here E500 and others can be specified).
+The **delay** is optional too, its default value is 0, defines the delay of the response in seconds, 0 means no delay.
+The **mimeType** is mandatory, declares the mime type (content type) of the response. Possible values are: `text/plain`, `text/html`, `text/xml`, `application/xml`, `application/soap+xml`, `application/json`.
+The **templateName** is mandatory, reference to the name of the `template` object used as starting point to formulate the answer.
+The **responseFormatterSet** is optional, it is used to formulate the response, based on the specified template.
 
-**template-formatters** and **template-formatter-set-invokers** are called in order, from top to bottom, class defines the method, can be external too, by calling `TemplateResource formatTemplate(RequestMessage, TemplateResource, Param[])` method 
+***
+Object: **responseFormatterSet**
 
-template-formatters and template-formatter-set-invokers can be mixed, as necessary
+This object is an array and contains one or more objects of `responseFormatter` and `responseFormatterSetInvoker`.
+The `responseFormatter` and `responseFormatterSetInvoker` objects in `responseFormatterSet` array can be mixed, but are called in order, from top to bottom.
 
-**See [Template Formatters](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Template-Formatters) page to get further information about template formatters usage.**
+***
+Object: **responseFormatter**
+
+This object has a mandatory `class` and an optional `parameters` field.
+The `"class"` defines the method that formats the response. It can be external class too, by calling `byte[] formatResponse(WilmaHttpRequest, HttpServletResponse, responseResource, parameters)` method 
+
+**See [Response Formatters](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Response-Formatters) page to get further information about response formatters usage.**
  
-**param** is as many as necessary for the class to work on resource. The value of "Name" and "Value" attributes should be Strings, no further restriction is allowed. 
-
-**template-formatter-set-invokers** just applies the specific template-formatter-set on the resource.
-
-Pls note, that by referring to itself, an endless loop can be configured -> this is checked and forbidden by Wilma.
+The `"parameters"` part is an optional array, and contains as many `"name"` and `"value"` object pairs as necessary for the class to work on the response. 
 
 ***
-Element: **template-descriptor**
-
-The **template-descriptor** part contains many template definitions, and methods how the actual template elements should be filled. The same physical response template can be used by several template-descriptors, as the same template - by using different fill methods - can be used for different purposes.
+Object: **responseFormatterSetInvoker**
+``"responseFormatterSetInvoker": ...`` refers to the name of a responseFormatterSet and just evaluates the given responseFormatterSet.
+ 
+Please note, that by referring to itself (the specific responseFormatterSet may conatin a reference to itself), an endless loop can be configured -> this is checked and forbidden by Wilma 
 
 ***
-Element: **template**
+Object: **templates**
 
-This element describes a template file and how it should be handled when it is used as response.
+The **`templates`** object is an array of template objects, on other words contains many template definitions. The same physical response template can be used by several templates, as the same template - by using different fill methods - can be used for different purposes.
+
+***
+Object: **template**
+
+This objectdescribes a template and how it should be handled when it is used as response. This object may appear in the `templates` array only.
 ```
-<template
-       name=UNIQUE_NAME_FOR_THIS_TEMPLATE 
-       type=text|xmlfile|htmlfile|textfile|external
-       resource=xxx />
+    {
+       name= ..., 
+       type= ...,
+       resource= ...
+    }
 ```
-**type** is the type of the resource. in case of text, it is embedded (resource contains the value), other case (*file) name of the file
-
-in case of external, the resource should be a class name, that class should be loaded and its `String loadTemplateResource(name)` method (interface) will be called in order to generate the template.
-
-Resource is always a String (meaning depends on the type).
+**`name`** is a unique name of the template
+**`type`** is the type of the template resource, that can be one of the followings: `"xml"`, `"text"`, `"html"`, `"json"`, `"xmlFile"`, `"textFile"`, `"htmlFile"`, `"jsonFile"` and `"external"`. 
+**`resource`** describes the resource based on its `type`: When a simple type is given, the resource itself is embedded into the `"resource"` field. When "...File" is given, the `"resource"` field contains the filename to be loaded as resource and when `"external"` is specified, that means a custom class name that implements the TemplateGenerator interface and returs with a template on-thy-fly.
 
 ***
-Element: **template-formatter-set**
+Object: **responseFormatterSet**
 
-This element is used to collect a set of template formatters, in order to use them later on templates.
+This element is used to collect a set of response formatters, in order to use them later on templates.
 ```
 <template-formatter-set name=UNIQUENAMEOFTHEFORMATTERSET>
       0..N*: <template-formatter class=templateFormatterClassName> 
