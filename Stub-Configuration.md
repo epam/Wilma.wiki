@@ -206,11 +206,6 @@ Object: **responseFormatterSetInvoker**
 Please note, that by referring to itself (the specific responseFormatterSet may conatin a reference to itself), an endless loop can be configured -> this is checked and forbidden by Wilma 
 
 ***
-Object: **templates**
-
-The **`templates`** object is an array of template objects, on other words contains many template definitions. The same physical response template can be used by several templates, as the same template - by using different fill methods - can be used for different purposes.
-
-***
 Object: **template**
 
 This objectdescribes a template and how it should be handled when it is used as response. This object may appear in the `templates` array only.
@@ -228,46 +223,57 @@ This objectdescribes a template and how it should be handled when it is used as 
 ***
 Object: **responseFormatterSet**
 
-This element is used to collect a set of response formatters, in order to use them later on templates.
+This object is used to collect a set of responseFormatters and responseFormatterSetInvokers, in order to use them later on templates.
 ```
-<template-formatter-set name=UNIQUENAMEOFTHEFORMATTERSET>
-      0..N*: <template-formatter class=templateFormatterClassName> 
-                          0..N: <param name="xxxx" value="yyy" /> 
-             </template-formatter> 
-      0..N*: <template-formatter-set-invoker name=nameofthespecificformatterset>
-</template-formatter-set>
-```        
-See **Element: response-descriptor** for details on sub-elements
+{ 
+    "name": ...,
+    "responseFormatterSet" : [ ... ]
+}
+```
+**`name`** is a unique name of the `template`.
+**`responseFormatterSet`** is an array of `responseFormatter`-s and `responseFormatterSetInvoker`-s.
+
+***
+Object **conditionSet**
+This object contains a reusable condition set that can be called in the `conditionDescriptor`.
+```
+{ 
+    "name": ...,
+    "conditionSet" : [ ... ]
+}
+```
+**`name`** is a unique name of the `conditionSet`.
+**`conditionSet`** is an array of `condition`-s, `logicalCondition`-s and `conditionSetInvoker`-s.
+
+Only one such object may exists inside `wilmaStubConfiguration` object.
+
+***
+Object: **responseFormatterSets**
+
+This object is an array of `responseFormatterSet`-s those can be called during formatting the response. 
+
+Only one such object may exists inside `wilmaStubConfiguration` object.
  
 ***
-Element **condition-templates**
+Object: **conditionSets**
 
-This element contains reusable condition sets those can be called in the condition-descriptor. Contains 1..N **condition-set**s.
+This object array contains reusable `conditionSet`-s those can be called in the conditionDescriptor. 
 
-Condition templates have unique names.
+Only one such object may exists inside `wilmaStubConfiguration` object.
+***
+
+Object: **templates**
+
+The **`templates`** object is an array of template objects, on other words contains many template definitions. The same physical response template can be used by several templates, as the same template - by using different fill methods - can be used for different purposes.
+
+Only one such object may exists inside `wilmaStubConfiguration` object.
 
 ***
-Element **condition-set**
-This element contains reusable condition sets those can be called in the condition-descriptor.
-```
-<condition-set name="UNIQUE_NAME_OF_THE CONDITION_SET">
-    1:  <boolean-condition> 
-              2..N*: <condition ... />  |  <boolean-condition .../> |  <condition-set-invoker .../>
-        </boolean-condition>
-     |
-    1:  <condition .../>
-     |
-    1:  <condition-set-invoker name=nameofthespecificconditionset /> 
-</condition-set>
-```
-Note: The ONLY diff between condition-descriptor and condition-set is that condition-set has a unique name.
-
-***
-Validation: the configuration xml should be validated, not just formally, but logically too (like if a dialog-descriptor refers to a template, then there should be a template descriptor for it)
+Validation: the configuration json should be validated, not just formally, but logically too - like if a `dialogDescriptor` refers to a `template`, then that template need to be defined properly.
 
 In case of validation error:
 - at Wilma startup check: Wilma writes meaningful error message to console and exits
-- at run-time: change requests are refused (with meaningful error message), and the original - validated - configuration remains in use 
+- at run-time: change request is refused (with meaningful error message), and the original - validated - configuration remains in use 
 
 ***
 **See [Example Stub configuration](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Examples) page to get some real world usage possibilities.**
