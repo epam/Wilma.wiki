@@ -1,3 +1,6 @@
+### WARNING - THIS PAGE IS UNDER CONSTRUCTION IN ORDER TO PREPARE A NEW RELEASE OF WILMA (v2.x)
+When Wilma is upgraded to version 2.x, a major change has happened in its configuration. The XML based configuration has been replaced with JSON based configuration. In case you use the old (version <2.x) Wilma version, please use [this reference page](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Condition-Checkers---old-version).
+
 ## General checkers
 The general checkers can be used for every request type, because they investigate the request headers and the request body as string.
 
@@ -6,106 +9,176 @@ The general checkers can be used for every request type, because they investigat
 #### OrPatternChecker
 The `OrPatternChecker.class` searches for patterns in the request. If one of the pattern is an empty string, it returns false. Otherwise if one of the given patterns is found either in the headers or in the body or in the request URL, it returns true.
 ```
-<condition class="OrPatternChecker">
-	<param name="pattern1" value="WILMA-ERESPONSE500" />
-	<param name="pattern2" value="ERROR-RESPONSE-NECESSARY_WWW_XXX" />
-	...
-</condition>
+"condition": {
+            "class": "OrPatternChecker",
+            "parameters": [
+              {
+                "name": "pattern1",
+                "value": "WILMA-ERESPONSE500"
+              },
+              {
+                "name": "pattern2",
+                "value": "ERROR-RESPONSE-NECESSARY_WWW_XXX"
+              }
+             ]
+    }
 ```
 #### AndPatternChecker
 The `AndPatternChecker.class` searches for patterns in the request. If one of the pattern is an empty string, it returns false. Otherwise if all of the given patterns are found either in the headers or in the body or in the request URL, it returns true.
 ```
-<condition class="AndPatternChecker">
-	<param name="pattern1" value="WILMA-ERESPONSE500" />
-	<param name="pattern2" value="ERROR-RESPONSE-NECESSARY_WWW_XXX" />
-	...
-</condition>
+"condition": {
+            "class": "AndPatternChecker",
+            "parameters": [
+              {
+                "name": "pattern1",
+                "value": "WILMA-ERESPONSE500"
+              },
+              {
+                "name": "pattern2",
+                "value": "ERROR-RESPONSE-NECESSARY_WWW_XXX"
+              }
+             ]
+    }
 ```
 #### AndRegExpChecker
 The `AndRegExpChecker.class`processes the request's headers and the request's body. The parameter "value" attribute should be the desired regular expression and a header's value or one of the body's sub-strings must match with the expression to return with true. It is configurable with more parameters as the following picture presents and **to return with true all of the given regular expressions must be matched**. The "name" attribute is not taken into consideration.
 ```
-<condition class="AndRegExpChecker">
-	<param name="ex1" value="A[a-zA-Z]{8}ary" />
-	<param name="ex2" value="Av[a-zA-Z]{7}ary" />
-	...
-</condition>
+"condition": {
+            "class": "AndRegExpChecker",
+            "parameters": [
+              {
+                "name": "ex1",
+                "value": "A[a-zA-Z]{8}ary"
+              },
+              {
+                "name": "ex2",
+                "value": "Av[a-zA-Z]{7}ary"
+              }
+             ]
+    }
 ```
 #### OrRegExpChecker
 The `OrRegExpChecker.class` processes the request's headers and the request's body. The parameter "value" attribute should be the desired regular expression and a header's value or one of the body's sub-strings must match with the expression to return with true. It is configurable with more parameters as the following picture presents and **to return with true one of the given regular expressions must be matched**. The "name" attribute is not taken into consideration.
 ```
-<condition class="OrRegExpChecker">
-	<param name="ex1" value="A[a-zA-Z]{8}ary" />
-	<param name="ex2" value="Av[a-zA-Z]{7}ary" />
-	...
-</condition>
+"condition": {
+            "class": "OrRegExpChecker",
+            "parameters": [
+              {
+                "name": "ex1",
+                "value": "A[a-zA-Z]{8}ary"
+              },
+              {
+                "name": "ex2",
+                "value": "Av[a-zA-Z]{7}ary"
+              }
+             ]
+    }
 ```
 ## Method checkers
-These condition checker classes can be used if the request method is the expected one or not. The follwing methods can be checked:
+These condition checker classes can be used if the request method is the expected one or not. The following methods can be checked:
 ```
-GET     ->  <condition class="GetMethodChecker" />
-POST    ->  <condition class="PostMethodChecker" />
-PUT     ->  <condition class="PutMethodChecker" />
-DELETE  ->  <condition class="DeleteMethodChecker" />
-HEAD    ->  <condition class="HeadMethodChecker" />
-OPTIONS ->  <condition class="OptionsMethodChecker" />
+GET     ->  "condition": { "class": "GetMethodChecker" }
+POST    ->  "condition": { "class": "PostMethodChecker" }
+PUT     ->  "condition": { "class": "PutMethodChecker" }
+DELETE  ->  "condition": { "class": "DeleteMethodChecker" }
+HEAD    ->  "condition": { "class": "HeadMethodChecker" }
+OPTIONS ->  "condition": { "class": "OptionsMethodChecker" }
 ```
-In case you need combinations, like both GET and POST is ok, then use the
+In case you need combinations, like both GET and POST is ok, then use the `or` "logicalCondition":
 ```
-<or>
-    <condition class="GetMethodChecker" />
-    <condition class="PostMethodChecker" />
-</or>
+"or": [
+    "condition": { "class": "GetMethodChecker" },
+    "condition": { "class": "PostMethodChecker" }
+   ]
 ```
 approach.  
 
-Note: These condition checker classes are available since V1.5.x, before that, it can be used as external condition checker classes.
-
 ## Header checkers
 #### Header parameter checker
-This condition checker class provides the possibility to check if a request header exactly matches the given value. The `HeaderParameterChecker.class` can be configured with more than one parameter as the following xml snipplet presents. In the parameter the name attribute should be the header key/name and the value attribute should be the desired header value.
+This condition checker class provides the possibility to check if a request header exactly matches the given value. The `HeaderParameterChecker.class` can be configured with more than one parameter as the following json snipplet presents. In the parameter the name attribute should be the header key/name and the value attribute should be the desired header value.
 ```
-<condition class="HeaderParameterChecker">
-    <param name="Content-Type" value="application/fastinfoset" />
-    <param name="Wilma-Logger-ID" value="20131009092413.0000" />
-	...
-</condition>
+"condition": {
+            "class": "HeaderParameterChecker",
+            "parameters": [
+              {
+                "name": "Content-Type",
+                "value": "application/fastinfoset"
+              },
+              {
+                "name": "Wilma-Logger-ID",
+                "value": "20131009092413.0000"
+              }
+             ]
+    }
 ```
 #### AndHeaderPatternChecker
 The `AndHeaderPatternChecker.class` checks all headers in the request and all of the parameters must be contained by the headers otherwise it returns with false. The parameter value attribute should be the desired value which can be contained by a header's value, so the name attribute is not taken into consideration. It is configurable with more parameters as the following picture presents.
 ```
-<condition class="AndHeaderPatternChecker">
-	<param name="wilmaSequence" value="example=dialog-descriptor-1" />
-	<param name="wilmaSequence" value="example=dialog-descriptor-2" />
-	...
-</condition>
+"condition": {
+            "class": "AndHeaderPatternChecker",
+            "parameters": [
+              {
+                "name": "wilmaSequence",
+                "value": "example=dialog-descriptor-1"
+              },
+              {
+                "name": "wilmaSequence",
+                "value": "example=dialog-descriptor-2"
+              }
+             ]
+    }
 ```
 #### OrHeaderPatternChecker
 The `OrHeaderPatternChecker.class` checks all headers in the request and if any of them contains any of the given parameter, returns true. The parameter value attribute should be the desired value which can be contained by a header's value, so the name attribute is not taken into consideration. It is configurable with more parameters as the following picture presents.
 ```
-<condition class="OrHeaderPatternChecker">
-	<param name="wilmaSequence" value="example=dialog-descriptor-1" />
-	<param name="wilmaSequence" value="example=dialog-descriptor-2" />
-	...
-</condition>
+"condition": {
+            "class": "OrHeaderPatternChecker",
+            "parameters": [
+              {
+                "name": "wilmaSequence",
+                "value": "example=dialog-descriptor-1"
+              },
+              {
+                "name": "wilmaSequence",
+                "value": "example=dialog-descriptor-2"
+              }
+             ]
+    }
 ```
 #### AndHeaderRegExpChecker
 
 The `AndHeaderRegExpChecker.class` checks all headers in the request. The parameter "value" attribute should be the desired regular expression and a header's value must match with the expression to return with true. It is configurable with more parameters as the following picture presents and **to return with true all of the given regular expressions must be matched**. The "name" attribute is not taken into consideration.
 ```
-<condition class="AndHeaderRegExpChecker">
-	<param name="ex1" value="A[a-zA-Z]{8}ary" />
-	<param name="ex2" value="Av[a-zA-Z]{7}ary" />
-	...
-</condition>
+"condition": {
+            "class": "AndHeaderRegExpChecker",
+            "parameters": [
+              {
+                "name": "ex1",
+                "value": "A[a-zA-Z]{8}ary"
+              },
+              {
+                "name": "ex2",
+                "value": "Av[a-zA-Z]{7}ary"
+              }
+             ]
+    }
 ```
 #### OrHeaderRegExpChecker
 The `OrHeaderRegExpChecker.class` checks all headers in the request. The parameter "value" attribute should be the desired regular expression and a header's value must match with the expression to return with true. It is configurable with more parameters as the following picture presents and **to return with true one of the given regular expressions must be matched**. The "name" attribute is not taken into consideration.
 ```
-<condition class="OrHeaderRegExpChecker">
-	<param name="ex1" value="A[a-zA-Z]{8}ary" />
-	<param name="ex2" value="Av[a-zA-Z]{7}ary" />
-	...
-</condition>
+"condition": {
+            "class": "OrHeaderRegExpChecker",
+            "parameters": [
+              {
+                "name": "ex1",
+                "value": "A[a-zA-Z]{8}ary"
+              },
+              {
+                "name": "ex2",
+                "value": "Av[a-zA-Z]{7}ary"
+              }
+             ]
+    }
 ```
 ## Body checkers
 #### AndBodyPatternChecker
