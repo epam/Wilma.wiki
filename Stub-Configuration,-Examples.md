@@ -2,8 +2,20 @@
 When Wilma is upgraded to version 2.x, a major change has happened in its configuration. The XML based configuration has been replaced with JSON based configuration. In case you use the old (version <2.x) Wilma version, please use [this reference page](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Configuration Examples---old-version).
 
 # Intro Example
-Examples below are fictive examples, don't expect that they works as they are. Some of them requires further external classes, further external (template) files. Also, to increase readability, the stub-config parent element is not mentioned. 
-Examples below just for getting a little insight on how to configure the stub part. On the other hand this example should work:
+Examples below are fictive examples, don't expect that they works as they are. Some of them requires further external classes, further external (template) files. 
+
+Examples below are just for getting a little insight on how to configure the stub part. 
+
+First start with the minimum stub configuration content:
+```
+{
+  "wilmaStubConfiguration": {
+  }
+}
+```
+Meanwhile it is loadable, it does not do anything. If this configuration is used, technically Wilma does not generate any stub response, with its default setting acts as a simple proxy and saves the intercepted messages. Its content need to be populated according to the purpose of the use.
+
+Now let's see another basic working example:
 
 ```
 {
