@@ -159,7 +159,7 @@ Note: the `error_general.json` file should be available as well.
         "responseFormatterSet": [
           {
             "responseFormatter": {
-              "class": "XslBasedTemplateFormatter",
+              "class": "XslBasedResponseFormatter",
               "parameters": [
                 {
                   "name": "xslFile",
@@ -174,4 +174,4 @@ Note: the `error_general.json` file should be available as well.
   }
 }
 ```
-In the above example, (which is a bit overcomplicated), when both 2 conditions are met in the request, Wilma will load _response.xml_ as template, and will be sent back as response, after formatted by `XslBasedTemplateFormatter `class, using the _response-formatter.xsl_
+In the above example, (which is a bit overcomplicated), when both 2 conditions are met in the request, Wilma will load _response.xml_ as template, and will be sent back as response, after formatted by `XslBasedResponseFormatter` class, using the _response-formatter.xsl_
