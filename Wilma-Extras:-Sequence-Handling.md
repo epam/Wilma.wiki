@@ -69,7 +69,6 @@ Example wilmaStubConfiguration that contains sequenceDescriptors array:
     ]
   }
 }
-
 ```
 * * *
 
@@ -105,11 +104,48 @@ Sequence handling - if it is ON - works in all operation modes (STUB, WILMA and 
 ***
 #### Using sequences
 You can refer a sequence descriptor in `responseDescriptor`.
+```
+{
+  "wilmaStubConfiguration": {
+    "sequenceDescriptors": [
+      {
+        "name": "sequenceDescriptorName",
+        "class": "com.epam.message.sequence.test.SingleSequenceHandler",
+        "timeout": 120000,
+        "conditionDescriptor": { "condition": { "class": "AlwaysTrueChecker" } }
+      }
+    ],
+    "dialogDescriptors": [
+      {
+        "name": "super-descriptor",
+        "usage": "always",
+        "comment": "random comment",
+        "conditionDescriptor": {  
+            "condition": { "class": "com.epam.message.sequence.test.SimpleBodyChecker",
+                           "parameters": [ { "name": "text", "value": "d" } ] }
+             }
+        "responseDescriptor": {
+          "code": 200,
+          "delay": 0,
+          "mimeType": "text/plain",
+          "templateName": "notUserResponse",
+          "sequenceDescriptorName": "sequenceDescriptorName",
+          "responseFormatterSet": [ ... ] 
+        }
+      }
+    ],
+    "templates": [
+      {
+        "name": "notUserResponse",
+        "resource": "The Response",
+        "type": "text"
+      }
+    ]
+  }
+}
 
-
-![using sequences](http://epam.github.io/Wilma/wikiimages/modified_response_descriptor.png)
-
-It means if the request belongs to a sequence, and a stub response is expected, the formatters will get the right sequence object during the response generation. If no _SequenceDescriptor_ is given for a _ResponseDescriptor_, or when the request does not belong to any sequence, the formatter classes will get a null reference.
+```
+It means if the request belongs to a sequence, and a stub response is expected, the formatters will get the right sequence object during the response generation. If no _sequenceDescriptorName_ is given for a _responseDescriptor_, or when the request does not belong to any sequence, the formatter classes will get a null reference.
 
 ***
 #### Expired sequences
@@ -122,7 +158,7 @@ In the case of any interaction with the sequence object, - like a new request or
 ***
 #### Information
 Wilma provides information about the live sequences.
-`http://wilmadomain:wilmahost/config/public/livesequences` servlet gives back a JSON containing the following imformation.
+`http://wilmadomain:wilmahost/config/public/livesequences` servlet gives back a JSON containing the following information.
 
 ```
 {"groupedbydescriptors":{"Adescriptor":< countofAdescriptorssequences >, …},
@@ -137,16 +173,18 @@ Built-in sequence handler and condition checker classes used for Sequence Handli
 
 Example configuration:
 ```
-<sequence-descriptor name="session-collector" class="SessionIdBasedSequenceHandler" >
-        <condition-descriptor>
-            <condition class="SessionIdChecker">
-                <param name="SESSION-ID" value="something_irrelevant"/>
-            </condition>
-        </condition-descriptor>
-        <sequence-class-parameters>
-            <param name="headerName" value="SESSION-ID"/>
-        </sequence-class-parameters>
-</sequence-descriptor>
+    "sequenceDescriptors": [
+      {
+        "name": "session-collector",
+        "class": "SessionIdBasedSequenceHandler",
+        "conditionDescriptor": { "condition": { 
+                                     "class": "SessionIdChecker", 
+                                     "parameters": [ {"name": "SESSION-ID", "value": "something_irrelevant" } ] 
+                                     } 
+                               },
+        "parameters": [ {"name": "headerName", "value": "SESSION-ID" } ] 
+      }
+    ]
 ```
 In the above config, the `SessionIdChecker` serves to filter out request which don't have a HTTP header called "SESSION-ID". `SessionIdBasedSequenceHandler` will group requests into sequences based on the value of the "SESSION-ID" header.
 
