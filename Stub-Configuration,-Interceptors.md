@@ -26,11 +26,16 @@ An interceptor object holds the definition of a custom interceptor with its own 
 An interceptor class must implement `com.epam.wilma.domain.stubconfig.interceptor.RequestInterceptor` interface or `com.epam.wilma.domain.stubconfig.interceptor.ResponseInterceptor` interface or both.
 If the given class implements both interfaces then both the request and the response will be available for the interceptor class.
 ```
-<interceptor name="CUSTOM_NAME" class="InterceptorClass">
-    <param .../>
-    <param .../>
-</interceptor>
+"interceptor" : {
+    "name": ...,
+    "class": ...,
+    "parameters": [ ... ]
+}
 ```
+Where 
+- `name` - is the name of the interceptor, mandatory field
+- `class` - is the name of the interceptor class, will be used to load the class itself, mandatory field
+- `parameters` - is an optional array that may hold name/value pairs as parameters for the specific interceptor
 
 ***
 Examples
