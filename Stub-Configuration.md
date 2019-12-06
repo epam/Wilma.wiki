@@ -11,13 +11,13 @@ The most important part of the Stub part is its configuration. When the approach
 A JSON based approach was selected, the (JSON schema file is available here)[https://github.com/epam/Wilma/blob/master/wilma-application/modules/wilma-stub-configuration-parser/src/main/resources/StubConfig.json].
  
 ***
-Main objects: **wilmaStubConfiguration, dialogDescriptors and templates**
+Main objects: **wilmaStubConfiguration**, **dialogDescriptors** and **templates**
 ```
 {
   "wilmaStubConfiguration": {
     "dialogDescriptors": [
       {
-        "groupName": ...,
+        "name": ...,
         "usage": ...,
         "comment": ....,
         "conditionDescriptor": ...,
@@ -46,49 +46,17 @@ Object: **dialogDescriptors**
 
 The stub configuration contains an array of **dialogDescriptors** that describes one or more request-response pair(s) - with what response the stub should answer in case of a specific request. 
 
-Its **groupName** is mandatory, should be meaningful and unique.
-Definition:
-```
- "groupName": {
-          "description": "The name of the Stub Configuration, if it is missing, the name will be considered as: 'Default'",
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 128,
-          "default": "Default"
-        }
-```
+Its **name** is mandatory, should be meaningful and unique.
  
-**usage** is optional, default value: always, 
-   - "always" means this dialog descriptor is valid when Wilma is running. 
-   - "timeout" means that when the specific dialogDescriptor object appears, after a timeout (specified in minutes in **validityValue**), the dialogDescriptor will be disabled 
-   - "hitCount" means that after this dialogDescriptor has been applied for N times (defined in **validityValue**), the dialogDescriptor will be disabled
-   - "disabled" means that this dialogDescriptor is not in use
+**usage** is optional.
+   - "always" - Means this dialog descriptor is valid when Wilma is running. This is the default value.
+   - "timeout" - Means that when the specific dialogDescriptor object appears, after a timeout (specified in minutes in **validityValue**), the dialogDescriptor will be disabled 
+   - "hitCount" - Means that after this dialogDescriptor has been applied for N times (defined in **validityValue**), the dialogDescriptor will be disabled
+   - "disabled" - Means that this dialogDescriptor is not in use.
 
-Definition:
-```
-"usage": {
-            "type": "string",
-            "enum": [
-              "always",
-              "timeout",
-              "hitCount",
-              "disabled"
-            ],
-            "default": "always"
-}
-```
 The **comment** object is optional, may be used to describe the purpose of the dialogDescriptor (like: "This req-resp pair is to test bad response from X service, when xxx attribute is missing, however should not.")  
-Definition:
-```
-    "commentDefinition": {
-      "description": "Object that hold an optional comment text",
-      "type": "string",
-      "minLength": 1,
-      "maxLength": 1024
-    }
-```
 
-On-the-fly behavior: dialogDescriptors can be added / removed on-the-fly by using Wilma admin pages. When an object become disabled and that object was not originally in the starting Wilma-stub, the object itself should be deleted as well from the active structure.
+On-the-fly behavior: wilmaStubConfiguration can be added / removed on-the-fly by using Wilma admin pages. When an object become disabled and that object was not originally in the starting Wilma-stub, the object itself should be deleted as well from the active structure.
 
 The dialogDescriptor contains two more mandatory fields: a conditionDescriptor and a responseDescriptor object.
 
