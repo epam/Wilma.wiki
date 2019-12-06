@@ -40,4 +40,4 @@ Where
 ***
 Examples
 
-You may find some example interceptor classes [here](https://github.com/epam/Wilma/tree/master/wilma-functionaltest/resources/interceptor/usage) as part of the Wilma functional tests.
+You may find some example interceptor classes and configuration files [here](https://github.com/epam/Wilma/tree/master/wilma-functionaltest/resources/interceptor/usage) as part of the Wilma functional tests.
