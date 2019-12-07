@@ -191,33 +191,37 @@ In the above config, the `SessionIdChecker` serves to filter out request which 
 ***
 #### Response generation in case of Sequences
 
-In order for the template formatter to receive the sequences that the stubbed request belongs to its response descriptor has to reference the name of the specific sequence descriptor. 
+In order to receive the sequences by the response formatter, the stubbed request belongs to its response descriptor has to reference the name of the specific sequence descriptor. 
 
 Example:
 ```
-<response-descriptor code="200" delay="0" mimename="text/plain" 
-              template="a_response_template"
-              sequenceDescriptorName="session-collector">
-     <template-formatter class=... />
-</response-descriptor>
+        "responseDescriptor": {
+          "code": 200,
+          "delay": 0,
+          "mimeType": "text/plain",
+          "templateName": "notUserResponse",
+          "sequenceDescriptorName": "session-collector"
+        }
 ```
 In the example above, "session-collector" is the name of the sequence that will be passed to the template formatters to format the stub response.
 
-**Built-in Sequence handling related template formatters:**
+**Built-in Sequence handling related response formatters:**
 
-*   SequenceAwareXslBasedTemplateFormatter
-*   SequenceAwareJsonTemplateFormatter
+*   SequenceAwareXslBasedResponseFormatter
+*   SequenceAwareJsonResponseFormatter
 
-Example on using `SequenceAwareXslBasedTemplateFormatter` built-in sequence aware template formatter class:
+Example on using `SequenceAwareXslBasedResponseFormatter` built-in sequence aware response formatter class:
 ```
-<template-descriptor name="template-descriptor-MagicResponse">
-        <template name="template_MagicResponse" type="xmlfile" resource="MagicResponse.xml"/>
-        <template-formatter-set name="invoke_MagicResponse">
-            <template-formatter class="SequenceAwareXslBasedTemplateFormatter">             
-                <param name="xslFile" value="MagicResponse.xsl" />
-                <param name="type:Important" value="url:.*/PancakeLand" />
-            </template-formatter>
-        </template-formatter-set>
-</template-descriptor>
+"templates": [ { "name": template_MagicResponse", "type": "xmlFile", "resource": "MagicResponse.xml" } ],
+"responseFormatterSets": [ {
+    "name": "invoke_MagicResponse",
+    "responseFormatterSet": [ {
+        "responseFormatter": {
+            "class": "SequenceAwareXslBasedResponseFormatter",
+            "parameters": [ {"name": "xslFile", "value": "MagicResponse.xsl-ID" },
+                            {"name": "type:Important", "value": "url:.*/PancakeLand" } ] 
+        }
+    } ]
+} ]
 ```
-See further details at [Template Formatters](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Template-Formatters) page.
+See further details at [Response Formatters](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Response-Formatters) page.
