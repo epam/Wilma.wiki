@@ -212,7 +212,9 @@ In the example above, "session-collector" is the name of the sequence that will 
 
 Example on using `SequenceAwareXslBasedResponseFormatter` built-in sequence aware response formatter class:
 ```
-"templates": [ { "name": template_MagicResponse", "type": "xmlFile", "resource": "MagicResponse.xml" } ],
+"templates": [ { "name": template_MagicResponse", 
+                 "type": "xmlFile", 
+                 "resource": "MagicResponse.xml" } ],
 "responseFormatterSets": [ {
     "name": "invoke_MagicResponse",
     "responseFormatterSet": [ {
