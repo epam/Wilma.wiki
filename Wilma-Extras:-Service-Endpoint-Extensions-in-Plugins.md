@@ -93,6 +93,11 @@ In response, Wilma will show the map of external services. See example below, wh
 
 Further Examples
 --
-For example usage, see `wilma-examples` folder, where there are 2 example Wilma plugins, and both of them uses this new feature.
- - Example1: [Look-and-say Service](https://github.com/epam/Wilma/tree/master/wilma-extras/lookandsay.service)
- - Example2: [ShortCircuit](https://github.com/epam/Wilma/tree/master/wilma-extras/short.circuit)
+For example usage, see `wilma-examples` folder, where there are several example Wilma plugins, and both of them uses this new feature.
+ - Example 1: [Look-and-say Service](https://github.com/epam/Wilma/tree/master/wilma-extras/lookandsay.service)
+ - Example 2: [ShortCircuit](https://github.com/epam/Wilma/tree/master/wilma-extras/short.circuit)
+ - Example 3: [BulkHead](https://github.com/epam/Wilma/tree/master/wilma-extras/bulkhead)
+ - Example 4: [CircuitBreaker](https://github.com/epam/Wilma/tree/master/wilma-extras/circuit.breaker)
+ - Example 5: [RandomErrorGenerator](https://github.com/epam/Wilma/tree/master/wilma-extras/random.error.generator)
+ - Example 6: [ReverseProxy](https://github.com/epam/Wilma/tree/master/wilma-extras/reverse.proxy)
+ - Example 7: [Replicator](https://github.com/epam/Wilma/tree/master/wilma-extras/replicator)
