@@ -20,4 +20,4 @@ In this case
 
 ***
 
-**Note:** In case `WilmaBypass=true` parameter-value appears in the incoming request header, Wilma should handle the message in proxy mode (so no dialog-descriptor evaluation is performed at all). This works this way even if Wilma is in exclusive STUB mode.
+**Note:** In case `WilmaBypass=true` parameter-value appears in the incoming request header, Wilma should handle the message in proxy mode (so no dialogDescriptor evaluation is performed at all). This works this way even if Wilma is in exclusive STUB mode.
