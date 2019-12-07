@@ -8,7 +8,7 @@ The most important part of the Stub part is its configuration. When the approach
 - It must be easy to implement and use
 - It must be easy to change the configuration on the fly (during run-time), even for temporary configs.
 
-A JSON based approach was selected, the (JSON schema file is available here)[https://github.com/epam/Wilma/blob/master/wilma-application/modules/wilma-stub-configuration-parser/src/main/resources/StubConfig.json].
+A JSON based approach was selected, the [JSON schema file is available here](https://github.com/epam/Wilma/blob/master/wilma-application/modules/wilma-stub-configuration-parser/src/main/resources/StubConfig.json).
  
 ***
 Main objects: **wilmaStubConfiguration**, **dialogDescriptors** and **templates**
