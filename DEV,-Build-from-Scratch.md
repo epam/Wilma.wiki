@@ -3,7 +3,7 @@ In case you have a brand new snapshot from the product, and you would like to re
 
 **WARNING! In case you are an end user, and not a Wilma developer, most probably you don't need to build the product at all, simply use its [released versions](https://github.com/epam/Wilma/releases). If you have any problem, just open an Issue in github.**
 
-**NOTE: THIS DESCRIPTION IS VALID FOR WILMA 1.1 and above only**
+**NOTE: THIS DESCRIPTION IS VALID FOR WILMA 1.1.x only. BEWARE THAT RIGHT NOW THE _VERY_UNSTABLE_ WILMA 2.0.x-experimental version is in the repository, and its final build method is not stabilized too. Use latest source if you don't afraid of challenges... We warned you...**
 
 **NOTE2:** You may investigate [Travis CI configuration file](https://github.com/epam/Wilma/blob/master/.travis.yml) too, to get information on how to build Wilma (and its extensions) in a CI environment. You may see latest build log at  Travis CI [here](https://travis-ci.org/epam/Wilma). Meanwhile Travis CI is not yet the official build environment of the tool, provides useful information to you in case you would like to build Wilma.
 
