@@ -33,8 +33,13 @@ API documentation is generated from the XML comments, placed in the code. The XM
 
 ## Creating and publishing the NuGet package (info for service API maintainer)
 1. compile wilma-service-api project as Release
-1. run ´nuget.exe pack wilma-service-api-net.csproj -Prop Configuration=Release´ - this results in a successfully created package: wilma-service-api-net.x.x.x.x.nupkg
-1. run ´nuget setApiKey <apikey>´ where <apikey> is the API Key of the NuGet account you want to publish it.
-1. run ´nuget.exe push wilma-service-api-net.x.x.x.x.nupkg´
+1. update wilma-service-api-net.nuspec file (version, releaseNotes)
+1. open command prompt, and go to folder of wilma-service-api-net.csproj file
+1. run ´nuget\.exe pack´ - this results in a successfully created package: wilma-service-api-net.x.x.x.nupkg
+1. get a valid apikey (from nuget.org)
+1. run ´nuget setApiKey \<apikey\>´ where <apikey> is the API Key of the NuGet account you want to publish it.
+1. run ´nuget\.exe push wilma-service-api-net.x.x.x.nupkg \<ApiKey\> -Source https://api.nuget.org/v3/index.json´
 
-Note: NuGet package creation and publishing is possible under WIndows only, because the Linux version of nuget.exe misses the 'pack' feature. 
+See more instructions at https://docs.microsoft.com/en-us/nuget/quickstart/create-and-publish-a-package-using-visual-studio-net-framework 
+
+Note: NuGet package creation and publishing is possible under Windows only, because the Linux version of nuget.exe misses the 'pack' feature. 
