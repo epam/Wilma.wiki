@@ -74,43 +74,7 @@ If everything goes well, you should find the just compiled `wilma-service-api` m
 ### Optional Build Step: Building .NET Wilma-Service-API for Wilma
 This module is separated from Wilma, and can be used in other components/applications those would like to communicate with Wilma effectively. The pre-built official module itself is available at NuGet. 
 
-You may build the module by using Windows machine and compile it with Visual Studio Community edition 2015. 
-
-Also it is possible to compile under linux.
-
-Preparations:
-
-1. get Debian default latest stable
-1. install mono-complete and referenceassemblies-pcl as it is described at http://www.mono-project.com/docs/getting-started/install/linux/#debian-ubuntu-and-derivatives
-1. aptitude install libgdiplus
-1. aptitude install nuget (from now on nuget restore ...sln should work)
-1. aptitude install libmono-system-net4.0-cil
-1. aptitude install libmono-system-data-datasetextensions4.0-cil
-1. aptitude install monodevelop-nunit
-1. aptitude install nunit
-
-Build:
-4 sln files you might find:
-
-1. wilma-service-api.sln - contains the API dll only.
-1. wilma-service-api-tests.sln - contains API and tests.
-1. wilma-service-api-tests-console.sln - contains API, test, and a very simple Console Application which calls all the public methods of API.
-1. wilma-service-api-nuget-test-console-app.sln - same as above, but uses the official library from NuGet
-```
-nuget restore wilma-service-api.sln 
-xbuild wilma-service-api.sln
-nuget restore wilma-service-api-tests.sln 
-xbuild wilma-service-api-tests.sln
-#run NUnit tests
-cd wilma-service-api-tests/bin/Debug
-nunit-console wilma-service-api-tests.dll
-cd -
-nuget restore wilma-service-api-tests-console.sln 
-xbuild wilma-service-api-tests-console.sln
-nuget restore wilma-service-api-nuget-test-console-app.sln 
-xbuild wilma-service-api-nuget-test-console-app.sln
-```
-If everything goes well, you should find the just compiled `wilma-service-api` dll available.
+You may build the module by using Windows machine and compile it with Visual Studio Community edition 2017. 
 
 ### Optional Build Step: Building Wilma Test Client and Test Server for Wilma
 These modules are separated from Wilma. The Test Client and the Test Server together are used for performance tests, and in addition, the Test Server is used for integration/functional tests (see next section).
