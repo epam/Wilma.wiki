@@ -74,7 +74,7 @@ WILMA_MS_JMX_PORT        | <not set>                      | -e WILMA_MS_JMX_PORT
 ## Reaching Wilma instance from Host
 When you start the container, Wilma instance is available by using the container's own IP by default. In case you would like to reach Wilma by using the IP of the Host, you need to add further parameters to the `run` command:
 ```
-docker run --publish 1234 --publish 9092 -p 1234:1234 -p 9092:9092 -t -v ...
+docker run --publish 1234 --publish 9092 -p 1234:1234 -p 9092:9092 -t epam/wilma 
 ```
 So with `--publish` and with `-p` parameters it is possible to make these main ports available from the host. By using this approach, from anywhere on the network that can reach the Host can use the Wilma instance within the docker container too. Additional ports can be published too by using the same approach (like JMX port).
 
@@ -82,7 +82,7 @@ So with `--publish` and with `-p` parameters it is possible to make these main p
 Let say you have this folder in your Host where you would like to put the `wilma.conf.properties` and the templates and so on: `~/test-data/wilma-conf`, and Wilma should see this folder as `/data/configuration` within the container. Do the followings:
 
 1.	put your `wilma.conf.properties` file into `~/test-data/wilma-conf`
-2.	put your `stubConfig.xml` into `~/test-data/wilma-conf`
+2.	put your `stubConfig.json` into `~/test-data/wilma-conf`
 3.	create the following folders within `~/test-data/wilma-conf`: 
 ```
 	config/condition-checkers
@@ -106,7 +106,7 @@ Let say you have this folder in your Host where you would like to put the `wilma
 	stub.sequence.handler.path=/data/configuration/config/sequence-handlers
 ```
 6.	check that Wilma is not running -> use `docker ps` command, and if there is any running Wilma container, kill it with `docker kill <ContainerId>` command
-7.	start Wilma container: `docker run -t --publish 1234 --publish 9092 -p 1234:1234 -p 9092:9092 -e WILMA_CONFIGURATION=/data/configuration/wilma.conf.properties -v ~/test-data/wilma-conf:/data/configuration`
+7.	start Wilma container: `docker run --publish 1234 --publish 9092 -p 1234:1234 -p 9092:9092 -e WILMA_CONFIGURATION=/data/configuration/wilma.conf.properties -v ~/test-data/wilma-conf:/data/configuration` -t epam/wilma
 
 With this setting, you will reach *Wilma UI* from on both inside the Host by using `http://<Container-IP>:1234/index` and from outside of the Host by using `http://<Host-IP>:1234/index` URLs.
 
