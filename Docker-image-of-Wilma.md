@@ -5,7 +5,7 @@ Two repository exist at Docker Hub:
 
 - **[epam/wilma-with-message-search](https://hub.docker.com/r/epam/wilma-with-message-search/)** - This image contains basic setup of both Wilma and Wilma Message Search applications, and runs both of them with their default settings.
 
-The docker images are based on Debian, using OpenJdk 7, default ports, and nothing extra.
+The docker images are based on Debian, using OpenJdk 11, default ports, and nothing extra.
 
 **Note:**
 To start both applications, the recommended host memory size is >=4G. 
