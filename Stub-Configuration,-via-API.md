@@ -1,4 +1,4 @@
-Since 1.5 version of Java Service API library, it is possible to configure the stub from the code, without actually using any XML configuration.  
+Since 1.5 version of Java Service API library, it is possible to configure the stub from the code, without actually using any JSON configuration.  
 
 Creating a new Stub Configuration by using Service API
 --
