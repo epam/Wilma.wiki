@@ -1,15 +1,11 @@
 ## Software Requirements
 
-* Java JDK 8 ([http://www.oracle.com/technetwork/java/javase/downloads/index.html](http://www.oracle.com/technetwork/java/javase/downloads/index.html))
+* OpenJdk 13
 * IntelliJ IDEA Community Edition (or similar IDE for Java programming)
 * Git
 
 ## Getting Source
-Project is available in a git repository on [GitHub](https://github.com/epam/Wilma), the repository URL is: https://github.com/epam/Wilma.git, or via SSH: git@github.com:epam/Wilma.git
-
-It is **recommended to use SSH** to connect to the remote repository, because if you use HTTPS, then you will have to authenticate yourself every time you communicate with the remote repository (Fetch, Push, etc.).
-
-To setup SSH connection, you must generate a public and a private key and set these up properly. 
+Project is available in a git repository on [GitHub](https://github.com/epam/Wilma), the repository URL is: https://github.com/epam/Wilma.git
  
 ## Building the project with Gradle
 Please see [this Wiki page](https://github.com/epam/Wilma/wiki/DEV,-Build-from-Scratch) about how to build Wilma and additional components.
@@ -51,30 +47,15 @@ We use Jenkins jobs to establish CI/CT/CD environments.
 chmod 755 ./gradlew
 
 #create "Wilma Stub Service and Proxy Application" and "Wilma Message Search Application"
-./gradlew -Psonar_host_url=http://localhost:9000 -Psonar_jdbc_url=jdbc_url -Psonar_jdbc_username=username -Psonar_jdbc_password=password -PlocalRepository=file:///opt/wilma/repo/ clean docs build jacocoReport sonarRunner release -PbuildNumber=$BUILD_NUMBER
-
-#create test client
-./gradlew -b wilma-test/wilma-test-client/build.gradle clean build -PbuildNumber=${BUILD_NUMBER} -x checkstyleMain -x checkstyleTest
-
-#create test server
-./gradlew -b wilma-test/wilma-test-server/build.gradle clean build -PbuildNumber=${BUILD_NUMBER} -x checkstyleMain -x checkstyleTest
-```
-
-- The following command is used to build browsermob-proxy module for Wilma:
-```
-chmod 755 gradlew
-./gradlew -b browsermob-proxy/build.gradle clean build createPom uploadArchives -PlocalRepository=file:///opt/wilma/repo/ -PbuildNumber=${BUILD_NUMBER} -x checkstyleMain -x checkstyleTest
+./gradlew -PlocalRepository=file:///opt/wilma/repo/ clean docs build release sonarqube -PbuildNumber=$BUILD_NUMBER
 ```
 
 - The following command is used to run functional tests for Wilma (please note, that before it, Wilma and Wilma Test Server is deployed and started on the test environment):
 ```
 chmod 755 ./gradlew
 
-#create a DEV version of the wilma-service-api first
-./gradlew -b wilma-service-api/build.gradle clean build createPom uploadArchives -PlocalRepository=file:///opt/wilma/repo/
-
 #run functional test
-./gradlew -b wilma-functionaltest/build.gradle clean run -PlocalRepository=file:///opt/wilma/repo/ -Pwilmahost=localhost -PbuildTag=$BUILD_NUMBER
+./gradlew runFunctionalTest
 ```
 
 - Deploy to Continuous Test Environment
