@@ -1,39 +1,37 @@
-A new library is introduced recently in order to communicate with Wilma Application by using a java library. Its name is *wilma-service.api.jar* it is available both from the source and can be referenced directly from JCenter.
+A new library is introduced recently in order to communicate with Wilma Application by using a java library. Its name is *wilma-service.api.jar* it is available both from the source and can be referenced directly from MavenCentral.
 
-#### Using from JCenter
+#### Using from MavenCentral
 Just add it as external reference. In case of gradle build you may do it in the following way:
 
 ```
 dependencies {
-    compile "com.epam.wilma:wilma-service-api:1.5.177"
+    implementation group: 'com.epam.wilma', name: 'wilma-service-api', version: '2.0.451'
 }
 ```
-
-The *available versions* are accessible [here](https://jcenter.bintray.com/com/epam/wilma/wilma-service-api/). 
-Please do not use V2.x versions yet, since those ones are prepared for the next version of Wilma, that is not-yet released, and therefore works only with a not-yet released Wilma version that need to be compiled directly from source. Anyway, that version is: `com.epam.wilma:wilma-service-api:2.0.178`
+The *available versions* are accessible [here](https://mvnrepository.com/artifact/com.epam.wilma/wilma-service-api). 
 
 ####Using from Source
 First of all, you need to build wilma-service-api from its source. Please note, that in the sample below, a local repo is used.
 
 ```
-./gradlew -b wilma-service-api/build.gradle clean build createPom uploadArchives -PlocalRepository=file:///opt/wilma/repo/
+./gradlew clean build createPom uploadLocal -PlocalRepository=file:///opt/wilma/repo/
 ```
-This will create and install wilma-service-api-1.x.DEV.jar into your local repository. You may specify other local repository path too. 
+This will create and install wilma-service-api-2.0.x.jar into your local repository. You may specify other local repository path too. 
  
 After the build, you may refer to the prepared jar from your build.gradle
 ```
 #note: myLocalRepository should be specified in gradlew command, 
-#      like: gradlew -PmyLocalRepository=file:///opt/wilma/repo/
+#      like: -PmyLocalRepository=file:///opt/wilma/repo/
 
 repositories {
     maven { url "${myLocalRepository}" }
 }
 
 dependencies {
-    compile "com.epam.wilma:wilma-service-api:1.x.DEV"
+    implementation group: 'com.epam.wilma', name: 'wilma-service-api', version: '2.0.x'
 }
 ```
-Note: you may find the actual value of '1.x' as `ext.wilmaVersion` property value in `common.gradle` file.
+Note: you may find the actual value of 'x' value in `version.properties` file.
 #### API calls within your apps
 The following example code shows how to connect to a running Wilma instance, and how to get version information from it.
 
@@ -97,7 +95,7 @@ The following example code shows how to connect to a running Wilma instance, and
 |----------|:-------------:|------:|
 | &lt;Wilma-UI-URL&gt;/config/admin/stub/conditionchecker?fileName= | POST | **boolean uploadConditionChecker(filename)** |
 | &lt;Wilma-UI-URL&gt;/config/admin/stub/templates?fileName= | POST | **boolean uploadTemplate(filename)** |
-| &lt;Wilma-UI-URL&gt;/config/admin/stub/templateformatter?fileName= | POST | **boolean uploadTemplateFormatter(filename)** |
+| &lt;Wilma-UI-URL&gt;/config/admin/stub/responseformatter?fileName= | POST | **boolean uploadResponseFormatter(filename)** |
 | &lt;Wilma-UI-URL&gt;/config/admin/stub/stubconfig?fileName= | POST | **boolean uploadStubConfiguration(filename)** |
 
 #### Version information
@@ -117,4 +115,4 @@ The following example code shows how to connect to a running Wilma instance, and
 | &lt;Wilma-UI-URL&gt;/config/public/livesequences | GET | **JSONOBject getSequencesLiveInformation()** |
 
 ## Stub Configuration via API
-Since 1.5.x version, further possibilities are available, see: [this page](https://github.com/epam/Wilma/wiki/Stub-Configuration,-via-API)
+Further configaruation possibilities are available, those are not built into the API library. See: [this page](https://github.com/epam/Wilma/wiki/Stub-Configuration,-via-API)
