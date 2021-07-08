@@ -131,6 +131,9 @@ Note: Before building the docker image, always ensure that "start_wilma.sh" and 
 docker build -t epam/wilma -f Dockerfile-Wilma .
 docker build -t epam/wilma-with-message-search -f Dockerfile-Wilma_and_Wilma_Message_Search .
 
+#list available docker images
+docker images
+
 # tag images with specific version
 docker tag <$imageID> epam/wilma:<version>
 
