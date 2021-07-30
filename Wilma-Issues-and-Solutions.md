@@ -1,5 +1,8 @@
 This page describes the issues Wilma Users faced with, together with the solution of the specific issue. (Reverse order, newest things are on the top.)
 
+#### Stub response arrives properly but in stored message I see the body content as "?" only
+This may happen when the generated stub answer is not well formatted. This is the situation when the loaded template file has improper character encoding. Always use UTF-8 character encoding for stub response template files.
+
 #### Loading JSON stub configuration fails, but the file content seems to be correct
 In application log you may see the following error message: `org.json.JSONException: A JSONObject text must begin with '{' at 1 [character 2 line 1]`
 This issue happens when the JSON configuration file format is incorrect. Always use UTF-8 encoded files.
