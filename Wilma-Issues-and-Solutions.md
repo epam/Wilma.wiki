@@ -1,5 +1,9 @@
 This page describes the issues Wilma Users faced with, together with the solution of the specific issue. (Reverse order, newest things are on the top.)
 
+#### Loading JSON stub configuration fails, but the file content seems to be correct
+In application log you may see the following error message: `org.json.JSONException: A JSONObject text must begin with '{' at 1 [character 2 line 1]`
+This issue happens when the JSON configuration file format is incorrect. Always use UTF-8 encoded files.
+
 #### Docker image started, Wilma still seems unavailable
 After Wilma image is started, it is not possible to reach its UI.
 When the instance is restarted by using this command:
