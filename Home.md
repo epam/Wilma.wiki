@@ -10,4 +10,3 @@ Feel free to send us your issues and solutions, your suggestions for new feature
 
 Should you have **enterprise support request**, don't hesitate to contact to the e-mail address above.
 
-Feel free to contribute (send pull request), or seek for assistance/advise, or discuss usage scenarios by joining to **[wilma-users](https://groups.google.com/forum/#!forum/wilma-users) mailing list**.
