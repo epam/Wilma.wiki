@@ -134,6 +134,9 @@ docker build -t epam/wilma-with-message-search -f Dockerfile-Wilma_and_Wilma_Mes
 #list available docker images
 docker images
 
+#remove a specific image
+docker rmi -f <$imageID>
+
 # tag images with specific version
 docker tag <$imageID> epam/wilma:<version>
 
