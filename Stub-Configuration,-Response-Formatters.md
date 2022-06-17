@@ -1,6 +1,3 @@
-### WARNING - THIS PAGE IS UNDER CONSTRUCTION IN ORDER TO PREPARE A NEW RELEASE OF WILMA (v2.x)
-When Wilma is upgraded to version 2.x, a major change has happened in its configuration. The XML based configuration has been replaced with JSON based configuration. In case you use the old (version <2.x) Wilma version, please use [this reference page](https://github.com/epam/Wilma/wiki/Stub-Configuration,-Template-Formatters---old-version).
-
 ## Response Formatters
 Wilma offers the possibility of using both internal and external response formatters. In the following sections the built-in (therefore internal) formatter classes are explained, and at the end of the page, you will find info about the external response formatters.
 
