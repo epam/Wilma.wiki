@@ -74,18 +74,18 @@ The `OrRegExpChecker.class` processes the request's headers and the request's bo
 ## Method checkers
 These condition checker classes can be used if the request method is the expected one or not. The following methods can be checked:
 ```
-GET     ->  "condition": { "class": "GetMethodChecker" }
-POST    ->  "condition": { "class": "PostMethodChecker" }
-PUT     ->  "condition": { "class": "PutMethodChecker" }
-DELETE  ->  "condition": { "class": "DeleteMethodChecker" }
-HEAD    ->  "condition": { "class": "HeadMethodChecker" }
-OPTIONS ->  "condition": { "class": "OptionsMethodChecker" }
+GET     ->  "condition": { "class": "com.epam.wilma.stubconfig.condition.checker.general.header.GetMethodChecker" }
+POST    ->  "condition": { "class": "com.epam.wilma.stubconfig.condition.checker.general.header.PostMethodChecker" }
+PUT     ->  "condition": { "class": "com.epam.wilma.stubconfig.condition.checker.general.header.PutMethodChecker" }
+DELETE  ->  "condition": { "class": "com.epam.wilma.stubconfig.condition.checker.general.header.DeleteMethodChecker" }
+HEAD    ->  "condition": { "class": "com.epam.wilma.stubconfig.condition.checker.general.header.HeadMethodChecker" }
+OPTIONS ->  "condition": { "class": "com.epam.wilma.stubconfig.condition.checker.general.header.OptionsMethodChecker" }
 ```
 In case you need combinations, like both GET and POST is ok, then use the `or` "logicalCondition":
 ```
 "or": [
-    "condition": { "class": "GetMethodChecker" },
-    "condition": { "class": "PostMethodChecker" }
+    {"condition": { "class": "com.epam.wilma.stubconfig.condition.checker.general.header.GetMethodChecker" }},
+    {"condition": { "class": "com.epam.wilma.stubconfig.condition.checker.general.header.PostMethodChecker" }}
    ]
 ```
 approach.  
