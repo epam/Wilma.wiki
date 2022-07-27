@@ -121,7 +121,18 @@ In case a custom class is in use, it is loaded at the evaluation of the configur
 ***
 Object: **logicalCondition**
 
-``logicalCondition`` can be: ``"and": [object]``, ``"or": [object]``, ``"not": object``: logical OR or AND between its object values or NOT (negate) the object value. An object(s) can be can be logicalCondition(s) and/or condition(s) and/or conditionSetInvoker(s).
+``logicalCondition`` can be: ``"and": [object array]``, ``"or": [object array]``, ``"not": object``: logical OR or AND between its object values or NOT (negate) the object value. An object(s) can be can be logicalCondition(s) and/or condition(s) and/or conditionSetInvoker(s).
+
+Example:
+```
+"and": [
+    {"condition": { "class": "com.epam.wilma.stubconfig.condition.checker.general.header.PostMethodChecker" }},
+    {"condition": { 
+         "class": "JsonPathChecker", 
+         "parameters": [ { "name": "jsonPath", "value": "$.paymentType" }, { "name": "expected", "value": "CASH" } ]
+         }}
+]
+```
 
 ***
 Object: **conditionSetInvoker**
