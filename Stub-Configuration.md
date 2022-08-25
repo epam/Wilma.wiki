@@ -210,18 +210,50 @@ This object is used to collect a set of responseFormatters and responseFormatter
 **`responseFormatterSet`** is an array of `responseFormatter`-s and `responseFormatterSetInvoker`-s.
 
 ***
-Object **conditionSet**
-This object contains a reusable condition set that can be called in the `conditionDescriptor`.
+Object **conditionSets**
+This object contains a reusable set of conditions that can be called in the `conditionDescriptor`.
 ```
-{ 
-    "name": ...,
-    "conditionSet" : [ ... ]
+"conditionSets": [
+      {
+        "name": ...,
+        "conditionDescriptor": { ... }
+      },
+      {...},
+      ...
+]
+```
+**`name`** is a unique name of the `conditionSet` in the array.
+**`conditionDescriptor`** is a standard `conditionDescriptor` object, that may contain a `condition`, a `logicalCondition` or a `conditionSetInvoker`.
+
+Only one `conditionSets` object may exists inside `wilmaStubConfiguration` object.
+
+Usage Example:
+```
+{
+  "wilmaStubConfiguration": {
+    "dialogDescriptors": [
+      {
+        "name": "Test",
+        "conditionDescriptor": {
+          "conditionSetInvoker": "firstCondition"
+        },
+        "responseDescriptor": { "code": 200, "delay": 0, "mimeType": "text/html", "templateName": "htmlTemplate1" }
+      }
+    ],
+    "templates": [ { "name": "htmlTemplate1", "type": "html", "resource": "<head>T1</head><body> Template 1 </body>" } ],
+    "conditionSets": [
+      {
+        "name": "firstCondition",
+        "conditionDescriptor": {
+          "condition": {
+            "class": "AlwaysTrueChecker"
+          }
+        }
+      }
+    ]
+  }
 }
 ```
-**`name`** is a unique name of the `conditionSet`.
-**`conditionSet`** is an array of `condition`-s, `logicalCondition`-s and `conditionSetInvoker`-s.
-
-Only one such object may exists inside `wilmaStubConfiguration` object.
 
 ***
 Object: **responseFormatterSets**
@@ -230,12 +262,6 @@ This object is an array of `responseFormatterSet`-s those can be called during f
 
 Only one such object may exists inside `wilmaStubConfiguration` object.
  
-***
-Object: **conditionSets**
-
-This object array contains reusable `conditionSet`-s those can be called in the conditionDescriptor. 
-
-Only one such object may exists inside `wilmaStubConfiguration` object.
 ***
 
 Object: **templates**
