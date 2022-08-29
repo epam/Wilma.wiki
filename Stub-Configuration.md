@@ -194,7 +194,7 @@ This objectdescribes a template and how it should be handled when it is used as 
 ```
 **`name`** is a unique name of the template
 **`type`** is the type of the template resource, that can be one of the followings: `"xml"`, `"text"`, `"html"`, `"json"`, `"xmlFile"`, `"textFile"`, `"htmlFile"`, `"jsonFile"` and `"external"`. 
-**`resource`** describes the resource based on its `type`: When a simple type is given, the resource itself is embedded into the `"resource"` field. When "...File" is given, the `"resource"` field contains the filename to be loaded as resource and when `"external"` is specified, that means a custom class name that implements the TemplateGenerator interface and returs with a template on-thy-fly.
+**`resource`** describes the resource based on its `type`: When a simple type is given, the resource itself is embedded into the `"resource"` field. When "...File" is given, the `"resource"` field contains the filename to be loaded as resource and when `"external"` is specified, that means a custom class name that implements the TemplateGenerator interface and returns with a template on-thy-fly.
 
 ***
 Object: **responseFormatterSet**
