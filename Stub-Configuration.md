@@ -187,9 +187,9 @@ Object: **template**
 This objectdescribes a template and how it should be handled when it is used as response. This object may appear in the `templates` array only.
 ```
     {
-       name= ..., 
-       type= ...,
-       resource= ...
+       "name": ..., 
+       "type": ...,
+       "resource": ...
     }
 ```
 **`name`** is a unique name of the template
