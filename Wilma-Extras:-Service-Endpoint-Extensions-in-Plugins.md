@@ -94,10 +94,11 @@ In response, Wilma will show the map of external services. See example below, wh
 Further Examples
 --
 For example usage, see `wilma-examples` folder, where there are several example Wilma plugins, and both of them uses this new feature.
- - Example 1: [Look-and-say Service](https://github.com/epam/Wilma/tree/master/wilma-extras/lookandsay.service)
- - Example 2: [ShortCircuit](https://github.com/epam/Wilma/tree/master/wilma-extras/short.circuit)
- - Example 3: [BulkHead](https://github.com/epam/Wilma/tree/master/wilma-extras/bulkhead)
- - Example 4: [CircuitBreaker](https://github.com/epam/Wilma/tree/master/wilma-extras/circuit.breaker)
- - Example 5: [RandomErrorGenerator](https://github.com/epam/Wilma/tree/master/wilma-extras/random.error.generator)
- - Example 6: [ReverseProxy](https://github.com/epam/Wilma/tree/master/wilma-extras/reverse.proxy)
- - Example 7: [Replicator](https://github.com/epam/Wilma/tree/master/wilma-extras/replicator)
+ - Example 1: [Look-and-say Service](https://github.com/epam/Wilma/blob/master/wilma-extras/lookAndSayService/README.md)
+ - Example 2: [ShortCircuit](https://github.com/epam/Wilma/blob/master/wilma-extras/shortCircuit/README.md)
+ - Example 3: [BulkHead](https://github.com/epam/Wilma/blob/master/wilma-extras/bulkhead/README.md)
+ - Example 4: [CircuitBreaker](https://github.com/epam/Wilma/blob/master/wilma-extras/circuitBreaker/README.md)
+ - Example 5: [RandomErrorGenerator](https://github.com/epam/Wilma/blob/master/wilma-extras/randomErrorGenerator/README.md)
+ - Example 6: [ReverseProxy](https://github.com/epam/Wilma/blob/master/wilma-extras/reverseProxy/README.md)
+ - Example 7: [Replicator](https://github.com/epam/Wilma/blob/master/wilma-extras/replicator/README.md)
+ - Example 8: [MockJsonService](https://github.com/epam/Wilma/blob/master/wilma-extras/mockJsonService/README.md)
