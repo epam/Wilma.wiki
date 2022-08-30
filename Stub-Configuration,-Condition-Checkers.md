@@ -299,6 +299,8 @@ The `JsonPathChecker.class` runs the given JSONPath query and check whether the
                             {"name": "expected", "value": "94375490"} ]
              }
 ```
+Note: In the next release of Wilma, this checker will be enhanced, and the second (expected) parameter will be optional. If it does not exist, just checks the existence of the element (runs the JSONPath query only), and if found, returns with true, regardless its actual value.
+ 
 ### JsonPath RegEx Checker
 The `JsonPathRegExChecker.class` runs the given JSONPath query and check whether the expected regexp matches to the result. Both parameters are mandatory.
 ```
