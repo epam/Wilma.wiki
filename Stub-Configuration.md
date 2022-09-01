@@ -154,7 +154,7 @@ This object describes what answer should be sent back, and in case a template is
         }
 ```
 Its **code** is optional, defines the response code. Default value is 200 (here E500 and others can be specified).
-The **delay** is optional too, its default value is 0, defines the delay of the response in seconds, 0 means no delay.
+The **delay** is optional too, its default value is 0, defines the delay of the response in milliseconds, 0 means no delay.
 The **mimeType** is mandatory, declares the mime type (content type) of the response. Possible values are: `text/plain`, `text/html`, `text/xml`, `application/xml`, `application/soap+xml`, `application/json`.
 The **templateName** is mandatory, reference to the name of the `template` object used as starting point to formulate the answer.
 The **responseFormatterSet** is optional, it is used to formulate the response, based on the specified template.
