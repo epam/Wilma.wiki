@@ -31,6 +31,10 @@ public interface TemplateGenerator {
     byte[] generateTemplate();
 }
 ```
+Please note that the Template in Wilma shall be considered as "static", always. When a template is generated, it is generated only one time: when the JSON configuration is loaded and validated by Wilma. Once the template is generated, it cannot be changed. 
+
+In order to modify an existing (a generated or loaded) template, to create the response dynamically, the template shall be formatted, always. See Response Formatter interface below.
+
 #### Response Formatter Interface (in version >2.0)
 
 Note: In earlier versions of Wilma, the "Template Formatter" interface has been used for the same purpose.
