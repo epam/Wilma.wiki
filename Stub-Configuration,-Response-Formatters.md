@@ -59,6 +59,7 @@ Using this response formatter, if the template is '123 this is a template 123' t
           "responseFormatterSet": [
             {
             "responseFormatter": { "class": "JsonResponseFormatter" }
+            }
           ]
         }
 
