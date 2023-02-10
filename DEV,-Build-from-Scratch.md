@@ -46,5 +46,5 @@ If you get any other results, either your test environment setup is not perfect,
 ### Optional Build Step: Building .NET Wilma-Service-API for Wilma
 This module is separated from Wilma, and can be used in other components/applications those would like to communicate with Wilma effectively. The pre-built official module itself is available at NuGet. 
 
-You may build the module by using Windows machine and compile it with Visual Studio Community edition 2019. 
+You may build the module by using a Windows machine and compile it with Microsoft Visual Studio Community 2022. 
 
